@@ -1,0 +1,44 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Tabs } from 'expo-router';
+import { ComponentProps } from 'react';
+import { ColorValue } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colors, fonts } from '../../lib/theme';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+function icon(name: IconName, active: IconName) {
+  return ({ color, focused }: { color: ColorValue; focused: boolean }) => (
+    <Ionicons name={focused ? active : name} size={22} color={color as string} />
+  );
+}
+
+export default function TabLayout() {
+  const insets = useSafeAreaInsets();
+  return (
+    <Tabs
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.bg },
+        headerTintColor: colors.text,
+        headerTitleStyle: { fontFamily: fonts.displayHeavy, fontSize: 28, textTransform: 'uppercase' },
+        headerTitleAlign: 'left',
+        headerShadowVisible: false,
+        sceneStyle: { backgroundColor: colors.bg },
+        tabBarStyle: {
+          backgroundColor: colors.bg,
+          borderTopColor: colors.border,
+          height: 60 + insets.bottom,
+        },
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: '#5f646e',
+        tabBarLabelStyle: { fontWeight: '600', lineHeight: 14 },
+      }}
+    >
+      <Tabs.Screen name="index" options={{ title: 'Hem', headerShown: false, tabBarIcon: icon('home-outline', 'home') }} />
+      <Tabs.Screen name="styrka" options={{ title: 'Styrka', tabBarIcon: icon('barbell-outline', 'barbell') }} />
+      <Tabs.Screen name="lopning" options={{ title: 'Löpning', tabBarIcon: icon('walk-outline', 'walk') }} />
+      <Tabs.Screen name="utmaningar" options={{ title: 'Utmaning', tabBarIcon: icon('flag-outline', 'flag') }} />
+      <Tabs.Screen name="framsteg" options={{ title: 'Framsteg', tabBarIcon: icon('stats-chart-outline', 'stats-chart') }} />
+    </Tabs>
+  );
+}

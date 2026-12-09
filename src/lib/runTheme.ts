@@ -2,9 +2,9 @@ import { PaceZone } from './runTypes';
 
 /** Färger för löpdelen. Bygger på appens mörka tema men med en egen varm accent. */
 export const run = {
-  accent: '#ff7a45',
-  accentSoft: '#3a2219',
-  route: '#ff7a45',
+  accent: '#ff4d2e',
+  accentSoft: '#3a1a16',
+  route: '#ff4d2e',
   start: '#2fbf71',
   finish: '#ff5c5c',
 };

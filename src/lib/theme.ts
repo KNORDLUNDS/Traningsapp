@@ -1,14 +1,26 @@
+/** Design A: "Mörk & kraftfull". Grafit, stora siffror och en röd-orange accent. */
 export const colors = {
-  bg: '#0f1115',
-  card: '#1a1d24',
-  cardAlt: '#232733',
-  border: '#2c3140',
-  text: '#f2f4f8',
-  muted: '#9aa3b5',
-  accent: '#4f8cff',
+  bg: '#0e0f12',
+  card: '#191b20',
+  cardAlt: '#23262d',
+  border: '#24272e',
+  text: '#f4f5f7',
+  muted: '#8b909b',
+  accent: '#ff4d2e',
+  accentDeep: '#d81f45',
+  accentSoft: '#3a1a16',
   accentText: '#ffffff',
   success: '#2fbf71',
   danger: '#ff5c5c',
+};
+
+/** Gradient för stora "hero"-kort (dagens pass). */
+export const heroGradient = [colors.accent, colors.accentDeep] as const;
+
+/** Rubriktypsnitt (laddas i src/app/_layout.tsx). */
+export const fonts = {
+  display: 'BarlowCondensed_700Bold',
+  displayHeavy: 'BarlowCondensed_800ExtraBold',
 };
 
 export function formatDate(iso: string): string {

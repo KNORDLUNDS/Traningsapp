@@ -12,7 +12,7 @@ import {
   startChallenge,
   useChallengeStore,
 } from '../../../lib/challengeStore';
-import { colors } from '../../../lib/theme';
+import { colors, fonts } from '../../../lib/theme';
 
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -199,10 +199,10 @@ function nextWorkout(c: Challenge, done: Record<string, string>) {
 
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 40 },
-  hero: { backgroundColor: '#14233a', borderRadius: 14, padding: 18, borderWidth: 1, borderColor: '#1f3a5f' },
+  hero: { backgroundColor: colors.card, borderRadius: 22, padding: 18 },
   heroKicker: { color: gold, fontSize: 12, fontWeight: '800', letterSpacing: 2 },
-  heroTitle: { color: colors.text, fontSize: 28, fontWeight: '900', marginTop: 4, marginBottom: 8 },
-  heroText: { color: '#c9d3e6', fontSize: 14, lineHeight: 20 },
+  heroTitle: { color: colors.text, fontSize: 38, lineHeight: 40, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginTop: 4, marginBottom: 8 },
+  heroText: { color: colors.muted, fontSize: 14, lineHeight: 20 },
   heroStatus: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
   weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   wRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },

@@ -1,4 +1,4 @@
-# Träningsapp
+# NORDLUND ATHLETICS
 
 Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåller:
 

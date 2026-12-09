@@ -7,7 +7,7 @@ import { describeLength } from '../../data/runWorkouts';
 import { formatClock, formatKm, formatPace, paceOf, zoneNames, zonePace } from '../../lib/geo';
 import { discardRun, finishRun, pauseRun, resumeRun, setVoice, skipStep, TrackerState, useTracker } from '../../lib/runTracker';
 import { run as runColors, zoneColors } from '../../lib/runTheme';
-import { colors } from '../../lib/theme';
+import { colors, fonts } from '../../lib/theme';
 
 export default function Aktiv() {
   const t = useTracker();
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   stepCount: { color: colors.muted, fontSize: 13 },
   stepTitle: { color: colors.text, fontSize: 20, fontWeight: '700' },
   stepMain: { flexDirection: 'row', alignItems: 'flex-end' },
-  remaining: { color: colors.text, fontSize: 34, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  remaining: { color: colors.text, fontSize: 44, lineHeight: 48, fontFamily: fonts.displayHeavy, fontVariant: ['tabular-nums'] },
   target: { color: colors.text, fontSize: 20, fontWeight: '700', fontVariant: ['tabular-nums'] },
   stepSub: { color: colors.muted, fontSize: 13 },
   progressTrack: { height: 6, borderRadius: 3, backgroundColor: colors.cardAlt, overflow: 'hidden' },
