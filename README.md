@@ -17,6 +17,13 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 - **Rekord:** snabbaste km, 5 km, 10 km och längsta runda.
 - Pausa/fortsätt, och om appen stängs mitt i ett pass kan du spara det i efterhand.
 
+### Utmaningar
+
+- **Be a Navy SEAL:** träna mot antagningstestet PST (500 yards simning, armhävningar och situps på 2 min, pull-ups, 1,5 miles löpning) med de officiella kraven för **Godkänd** och **Elit**.
+- **Guidat test:** appen tar dig genom momenten i rätt ordning med tidtagning, repsräknare, 2-minutersnedräkning och vila emellan. Resultat kan också fyllas i direkt.
+- **8-veckorsprogram** med styrka, löpning och simning, test vecka 1, 4 och 8. Reps och måltempo räknas från ditt senaste test.
+- Nya utmaningar läggs till i `src/data/challenges.ts`.
+
 All data sparas lokalt i telefonen.
 
 ## Köra appen i mobilen
