@@ -23,7 +23,18 @@
     },
     "scheme": "traningsapp",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Träningsapp använder din plats för att mäta distans, tempo och rita kartan över dina löprundor.",
+          "locationAlwaysPermission": "Träningsapp använder din plats för att mäta löprundan även när skärmen är låst.",
+          "locationAlwaysAndWhenInUsePermission": "Träningsapp använder din plats för att mäta löprundan även när skärmen är låst.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "react-native-maps"
     ]
   }
 }

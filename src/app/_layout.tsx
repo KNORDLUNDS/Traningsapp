@@ -1,6 +1,8 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StoreProvider } from '../lib/store';
+// Löpdelens GPS-motor måste laddas vid start (bakgrundsuppgiften definieras där).
+import '../lib/runTracker';
 import { colors } from '../lib/theme';
 
 export default function RootLayout() {
