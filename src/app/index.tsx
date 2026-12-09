@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RunHomeCard } from '../components/runUi';
 import { Button, Card, H1, H2, Muted } from '../components/ui';
 import { exerciseName } from '../data/exercises';
 import { getSplit } from '../data/splits';
@@ -33,6 +34,8 @@ export default function Home() {
       ) : (
         <NextWorkout splitId={split.id} />
       )}
+
+      <RunHomeCard />
 
       <View style={styles.row}>
         <Card style={styles.stat}>

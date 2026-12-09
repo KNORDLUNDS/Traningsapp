@@ -1,11 +1,21 @@
 # Träningsapp
 
-Mobilapp (React Native + Expo) för styrketräning. Första versionen innehåller:
+Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåller:
 
 - **Splits:** Helkropp, Överkropp/underkropp och Push/pull/ben med färdiga pass.
 - **Passloggning:** vikt och reps per set, "förra gången" visas, vikter förifylls, vilotimer startar när du bockar av ett set.
 - **Historik:** alla pass med datum, tid, antal set och total volym. Nya personliga rekord markeras.
 - **Framsteg:** stapeldiagram per övning med tyngsta set per pass och uppskattat max (1RM).
+
+### Löpning (GPS)
+
+- **GPS-spårning** av löprundor med karta (Apple Maps på iPhone, Google Maps på Android), distans, tid, aktuellt tempo och snittempo.
+- **Kilometertider** räknas automatiskt, med röst och vibration vid varje km.
+- **Pass med tempo:** lugn distans, tempopass, intervaller (6 × 400 m, 5 × 1000 m, pyramid) och fartlek. Appen visar vilket steg du är på, hur mycket som är kvar, målintervall för tempot och säger till när det är dags att byta.
+- **Ditt 5 km-tempo** styr målen i alla pass (lugnt, distans, tempo, intervall). Ändra det när du blir snabbare.
+- **Historik och detaljer:** alla rundor med ruttbild, karta, tempo per km, höjdmeter och hur väl du träffade målen i varje del.
+- **Rekord:** snabbaste km, 5 km, 10 km och längsta runda.
+- Pausa/fortsätt, och om appen stängs mitt i ett pass kan du spara det i efterhand.
 
 All data sparas lokalt i telefonen.
 
@@ -20,8 +30,24 @@ All data sparas lokalt i telefonen.
    ```
 4. Skanna QR-koden som visas med kameran (iPhone) eller Expo Go (Android).
 
+### GPS med låst skärm
+
+I **Expo Go** fungerar löpningen fullt ut, men appen måste vara öppen under passet (skärmen hålls tänd automatiskt).
+För att spårningen ska fortsätta med **låst skärm** behövs en egen build av appen, eftersom Expo Go inte tillåter bakgrunds-GPS:
+
+```bash
+npx eas-cli@latest build --profile development --platform ios   # eller android
+```
+
+Appen väljer själv: i en egen build körs GPS i bakgrunden (med en notis på Android), annars används läget "håll appen öppen".
+
+> För Android-builds utanför Expo Go behöver Google Maps en API-nyckel. Lägg in den i `app.json` under pluginet `react-native-maps` som `{ "androidGoogleMapsApiKey": "DIN_NYCKEL" }`.
+
 ## Struktur
 
 - `src/app/` – skärmar (Expo Router)
 - `src/data/` – övningar och splits
 - `src/lib/` – typer, lagring och hjälpfunktioner
+- `src/app/lopning/` – löpskärmar (översikt, upplägg, pågående runda, detaljer)
+- `src/lib/runTracker.ts` – GPS-motorn (filtrering, km-tider, intervallsteg, röst)
+- `src/data/runWorkouts.ts` – löppassen (lägg till egna här)
