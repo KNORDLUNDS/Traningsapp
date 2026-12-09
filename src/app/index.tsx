@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ChallengeHomeCard } from '../components/challengeUi';
 import { RunHomeCard } from '../components/runUi';
 import { Button, Card, H1, H2, Muted } from '../components/ui';
 import { exerciseName } from '../data/exercises';
@@ -36,6 +37,8 @@ export default function Home() {
       )}
 
       <RunHomeCard />
+
+      <ChallengeHomeCard />
 
       <View style={styles.row}>
         <Card style={styles.stat}>
