@@ -5,7 +5,7 @@ import { runsThisWeek, useRunStore } from '../lib/runStore';
 import { useTracker } from '../lib/runTracker';
 import { run as runColors } from '../lib/runTheme';
 import { Run } from '../lib/runTypes';
-import { colors, formatDate } from '../lib/theme';
+import { colors, fonts, formatDate } from '../lib/theme';
 import { RouteShape } from './RouteShape';
 import { Card, H2, Muted } from './ui';
 
@@ -117,19 +117,17 @@ const styles = StyleSheet.create({
   buttonBig: { paddingVertical: 20, borderRadius: 16 },
   buttonText: { color: '#ffffff', fontSize: 16, fontWeight: '700' },
   stat: { flex: 1, alignItems: 'center' },
-  statValue: { color: colors.text, fontSize: 24, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  statValueBig: { fontSize: 56, fontWeight: '800', letterSpacing: -1 },
-  statUnit: { fontSize: 16, color: colors.muted, fontWeight: '600' },
+  statValue: { color: colors.text, fontSize: 32, lineHeight: 36, fontFamily: fonts.display, fontVariant: ['tabular-nums'] },
+  statValueBig: { fontSize: 76, lineHeight: 80, fontFamily: fonts.displayHeavy },
+  statUnit: { fontSize: 18, color: colors.muted, fontFamily: fonts.display },
   statLabel: { color: colors.muted, fontSize: 13, marginTop: 2 },
   row: {
     backgroundColor: colors.card,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   thumb: { width: 52, height: 52, borderRadius: 10, backgroundColor: colors.cardAlt },
   rowTitle: { color: colors.text, fontSize: 16, fontWeight: '600' },

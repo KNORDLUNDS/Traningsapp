@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
   badge: { borderWidth: 2, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 4 },
   badgeSmall: { borderWidth: 1.5, paddingHorizontal: 8, paddingVertical: 2 },
   badgeText: { fontWeight: '800', fontSize: 14 },
-  button: { backgroundColor: '#1f3a5f', paddingVertical: 14, borderRadius: 12, alignItems: 'center' },
+  button: { backgroundColor: colors.cardAlt, paddingVertical: 14, borderRadius: 14, alignItems: 'center' },
   buttonText: { color: '#ffffff', fontSize: 16, fontWeight: '700' },
   evHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   evName: { color: colors.text, fontSize: 15, fontWeight: '600' },

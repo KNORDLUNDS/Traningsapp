@@ -52,12 +52,10 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 10 },
   row: {
     backgroundColor: colors.card,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   title: { color: colors.text, fontSize: 16, fontWeight: '600' },
   value: { color: colors.text, fontSize: 15, fontWeight: '600' },
