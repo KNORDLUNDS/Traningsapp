@@ -17,6 +17,13 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 - **Rekord:** snabbaste km, 5 km, 10 km och längsta runda.
 - Pausa/fortsätt, och om appen stängs mitt i ett pass kan du spara det i efterhand.
 
+### Gratis och Premium
+
+- **Gratis:** styrketräning, löpning, forum och Min träning.
+- **Premium, 99 kr/månad:** allt, inklusive **utmaningar** (Be a Navy SEAL, Ultraveckan, Julkalendern) och **kost** (kostscheman och fasta).
+
+Vad som ingår i Premium styrs på ett ställe, `src/data/premium.ts`. Se avsnittet *Premium* längre ner.
+
 ### Forum
 
 - **Ett forum per träningstyp:** Allmänt, Löpning, Styrketräning, Utmaningar, Kost och återhämtning.
@@ -90,6 +97,9 @@ Profilen hör till ditt konto. Loggar du in i en ny telefon följer profilen med
 - `src/data/forums.ts` – vilka forum som finns
 - `src/lib/forumApi.ts` – forumets lagring (Supabase eller lokalt)
 - `supabase/forum.sql` – databastabellen för forumet
+- `src/data/premium.ts` – vad som är gratis och vad som kräver Premium
+- `src/lib/premium.tsx`, `src/components/premiumUi.tsx` – Premium-status, Premium-sidan och låset
+- `supabase/premium.sql` – prenumerationerna
 
 ## Inloggning (mejl eller telefon)
 
@@ -111,3 +121,26 @@ Inloggningen använder Supabase Auth i samma projekt som forumet.
 2. **Mejl:** under **Authentication → Sign In / Providers → Email** ska *Enable Email provider* och *Confirm email* vara på. Under **Authentication → Emails → Confirm signup** och **Reset password**, byt mallen så att den visar koden i stället för en länk, t.ex. `<p>Din kod: <strong>{{ .Token }}</strong></p>`. Supabase inbyggda mejl räcker för test (några få mejl i timmen). För riktig drift, lägg in en egen SMTP under **Authentication → Emails → SMTP Settings**.
 3. **Telefon:** under **Authentication → Sign In / Providers → Phone**, slå på *Enable Phone provider* och *Confirm phone*, och välj en sms-leverantör (t.ex. Twilio, MessageBird eller Vonage). Sms kostar pengar hos leverantören, Supabase skickar inga sms själv.
 4. Starta om `npx expo start`. Den gula testlägesrutan på inloggningssidan försvinner när servern är kopplad.
+
+## Premium (99 kr/månad)
+
+Skärmar under `utmaningar/` och `kost/` låses automatiskt för den som inte har Premium och visar Premium-sidan i stället. Det görs av `premiumScreenLayout` i `src/app/_layout.tsx`. Har appen flikar (`src/app/(tabs)/_layout.tsx`), lägg till samma rad där: `<Tabs screenLayout={premiumScreenLayout} ...>`.
+
+- **Premium-sidan** (`/premium`) visar pris, vad som ingår och vad som alltid är gratis. Den nås från startsidan och från *Min träning → Konto*.
+- **Flytta något mellan gratis och Premium:** ändra `PREMIUM_AREAS` i `src/data/premium.ts`.
+- **Vem som har Premium** står i tabellen `subscriptions` i Supabase. Kör `supabase/premium.sql` i SQL Editor efter `profiles.sql`. Appen kan bara läsa sin egen rad, ingen kan ge sig själv Premium från appen.
+- **Ge någon Premium för hand** (t.ex. testare): se kommentaren längst ner i `supabase/premium.sql`.
+
+### Testläge
+
+Betalning är inte inkopplad än (`billingTestMode` i `src/lib/premium.tsx`). Tills dess startar knappen *Starta Premium* en gratis testprenumeration som bara sparas i telefonen, och den kan avslutas igen på Premium-sidan. En gul ruta på Premium-sidan visar att det är testläge.
+
+### Koppla på riktig betalning
+
+Apple och Google kräver att prenumerationer på innehåll i appen köps via App Store och Google Play (butikerna tar 15 % av priset för mindre utvecklare). Det som behövs:
+
+1. Konto i **Apple Developer Program** och **Google Play Console**.
+2. Skapa en automatiskt förnyad prenumeration med id `premium_monthly` för 99 kr/månad i båda butikerna.
+3. Ett köpbibliotek i appen, t.ex. RevenueCat (`react-native-purchases`), som sköter köp, kvitton och förnyelser i båda butikerna. Det kräver en egen build (inte Expo Go).
+4. En webhook från RevenueCat (eller butikerna) som skriver till `subscriptions` med service role-nyckeln.
+5. Sätt `billingTestMode = false` och låt `subscribe` i `src/lib/premium.tsx` starta köpet.

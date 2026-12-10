@@ -1,14 +1,17 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PremiumCard } from '../components/premiumUi';
 import { RunHomeCard } from '../components/runUi';
 import { Button, Card, H1, H2, Muted } from '../components/ui';
 import { exerciseName } from '../data/exercises';
 import { getSplit } from '../data/splits';
+import { usePremium } from '../lib/premium';
 import { nextDayIndex, useStore } from '../lib/store';
 import { colors, formatDate } from '../lib/theme';
 
 export default function Home() {
   const { ready, sessions, activeSplitId } = useStore();
+  const premium = usePremium();
 
   if (!ready) {
     return (
@@ -37,6 +40,8 @@ export default function Home() {
 
       <RunHomeCard />
 
+      {!premium.active && <PremiumCard />}
+
       <View style={styles.row}>
         <Card style={styles.stat}>
           <Text style={styles.statValue}>{thisWeek}</Text>
@@ -50,6 +55,7 @@ export default function Home() {
 
       <Button title="Min träning" variant="secondary" onPress={() => router.push('/profil')} />
       <Button title="Forum" variant="secondary" onPress={() => router.push('/forum')} />
+      {premium.active && <Button title="Premium" variant="secondary" onPress={() => router.push('/premium')} />}
       <Button title="Historik" variant="secondary" onPress={() => router.push('/historik')} />
       <Button title="Framsteg per övning" variant="secondary" onPress={() => router.push('/framsteg')} />
       {split && <Button title="Byt split" variant="secondary" onPress={() => router.push('/splits')} />}
