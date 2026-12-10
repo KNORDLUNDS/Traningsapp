@@ -23,7 +23,7 @@ export type Meal = {
 
 export type Menu = { name: string; meals: Meal[] };
 
-export type DietGoal = 'Bygga' | 'Gå ner' | 'Hålla vikten' | 'Prestera';
+export type DietGoal = 'Bygga' | 'Gå ner' | 'Hålla vikten' | 'Prestera' | 'Testa';
 
 export type DietPlan = {
   id: string;
@@ -37,6 +37,10 @@ export type DietPlan = {
   proteinPerKg: number;
   /** Andel av energin från fett (0–1). Resten blir kolhydrater. */
   fatShare: number;
+  /** Tak för kolhydrater i gram (keto, carnivore). Resten av energin blir fett. */
+  maxCarbs?: number;
+  /** Ärlig kommentar om vad forskningen säger (för trenddieterna). */
+  science?: string;
   /** Passar dig som ... */
   fits: string[];
   tips: string[];
@@ -682,6 +686,396 @@ export const diets: DietPlan[] = [
             time: '19:45',
             items: [['kvarg', 200], ['musli', 0.5], ['bar', 1]],
             note: 'Därefter fasta till 12.00 i morgon.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ================================================== Roliga dieter att testa
+
+  // ---------------------------------------------------------------- Carnivore
+  {
+    id: 'carnivore',
+    name: 'Carnivore',
+    goal: 'Testa',
+    tagline: 'Bara kött, fisk, ägg och smör',
+    about:
+      'Den mest extrema trenddieten: allt som kommer från djur och inget från växtriket. Inga grönsaker, ingen frukt, inget bröd. Fans lovar mindre sug och stabil energi, och det blir garanterat mycket protein. Kör det som ett experiment i 2–4 veckor och känn efter.',
+    kcal: { training: 100, rest: -100 },
+    proteinPerKg: 2.2,
+    fatShare: 0.6,
+    maxCarbs: 20,
+    fits: ['Du vill testa något extremt', 'Du gillar kött och ägg', 'Du klarar dig utan bröd och pasta'],
+    science:
+      'Det finns nästan ingen forskning på carnivore. Utan växter får du inga fibrer och lite C-vitamin, folat och magnesium, och mycket mättat fett kan höja LDL-kolesterolet. Tunga intervaller och långa löppass blir ofta sämre utan kolhydrater. Kör det inte längre än några veckor, och inte alls om du har höga blodfetter eller njurproblem.',
+    tips: [
+      'De första 1–2 veckorna kan du känna dig trött och seg ("keto-influensa"). Salta maten ordentligt.',
+      'Ät lever någon gång i veckan, den har vitaminer du annars missar.',
+      'Fet fisk (lax, makrill) två gånger i veckan ger omega-3.',
+      'Drick mycket vatten.',
+    ],
+    menus: [
+      {
+        name: 'Dag A',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '08:00',
+            items: [['agg', 4], ['bacon', 3], ['smor', 1]],
+            note: 'Stekta ägg och bacon i smör.',
+          },
+          {
+            name: 'Lunch',
+            time: '12:30',
+            items: [['notfars', 200], ['lagrad', 30]],
+            note: 'Hamburgare utan bröd, med lagrad ost på.',
+          },
+          {
+            name: 'Efter passet',
+            time: '17:00',
+            items: [['kvarg', 250]],
+            note: 'Kvarg räknas: den kommer från kon.',
+            trainingOnly: true,
+          },
+          {
+            name: 'Middag',
+            time: '19:00',
+            items: [['entrecote', 250], ['smor', 1.5]],
+            note: 'Stekt entrecote med smör. Inget mer behövs.',
+          },
+        ],
+      },
+      {
+        name: 'Dag B',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '08:00',
+            items: [['agg', 4], ['lax', 100], ['smor', 1]],
+            note: 'Äggröra med varmrökt lax.',
+          },
+          {
+            name: 'Lunch',
+            time: '12:30',
+            items: [['kyckling', 200], ['lever', 75], ['smor', 1]],
+            note: 'Kyckling och kycklinglever stekt i smör.',
+          },
+          {
+            name: 'Efter passet',
+            time: '17:00',
+            items: [['agg', 3], ['lagrad', 30]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Middag',
+            time: '19:00',
+            items: [['makrill', 200], ['flaskkott', 150]],
+            note: 'Ugnsmakrill och en bit fläskkarré.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------------- Keto
+  {
+    id: 'keto',
+    name: 'Keto',
+    goal: 'Testa',
+    tagline: 'Fett som bränsle, under 30 g kolhydrater',
+    about:
+      'Så lite kolhydrater att kroppen går över till att bränna fett och bilda ketoner. Grönsaker som växer ovan jord, avokado, nötter, fisk, kött och ost. Många tycker att hungern blir lättare att hantera.',
+    kcal: { training: 0, rest: -150 },
+    proteinPerKg: 1.8,
+    fatShare: 0.7,
+    maxCarbs: 30,
+    fits: ['Du vill testa att leva utan socker och bröd', 'Du tränar mest styrka och lugn kondition', 'Du tycker om fet mat'],
+    science:
+      'Keto fungerar bra för viktnedgång så länge du håller ett underskott, men inte bättre än annan kost med samma kalorier. Explosiv träning och intervaller blir ofta sämre. Den första tiden tappar du vätska, så vikten rasar snabbt i början.',
+    tips: [
+      'Räkna kolhydraterna de första veckorna, de smyger in i såser och mejeri.',
+      'Salt, magnesium och vatten mot huvudvärk och trötthet i början.',
+      'Ge det tre veckor innan du utvärderar träningen.',
+    ],
+    menus: [
+      {
+        name: 'Dag A',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '07:30',
+            items: [['agg', 3], ['avokado', 0.5], ['lagrad', 20], ['smor', 1]],
+            note: 'Omelett med ost och avokado.',
+          },
+          {
+            name: 'Lunch',
+            time: '12:00',
+            items: [['lax', 175], ['broccoli', 150], ['smor', 1]],
+          },
+          {
+            name: 'Mellanmål',
+            time: '15:30',
+            items: [['notter', 1], ['lagrad', 20]],
+          },
+          {
+            name: 'Middag',
+            time: '19:00',
+            items: [['kyckling', 175], ['gronsaker', 150], ['gradde', 0.5], ['olja', 1]],
+            note: 'Kyckling i gräddsås med sallad.',
+          },
+        ],
+      },
+      {
+        name: 'Dag B',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '07:30',
+            items: [['agg', 3], ['bacon', 2], ['gronsaker', 75]],
+          },
+          {
+            name: 'Lunch',
+            time: '12:00',
+            items: [['notfars', 175], ['gronsaker', 150], ['feta', 40], ['oliver', 30], ['olja', 1]],
+            note: 'Grekisk sallad med köttfärsbiffar.',
+          },
+          {
+            name: 'Mellanmål',
+            time: '15:30',
+            items: [['kvarg', 150], ['fron', 1], ['bar', 0.5]],
+          },
+          {
+            name: 'Middag',
+            time: '19:00',
+            items: [['makrill', 175], ['broccoli', 200], ['smor', 1]],
+          },
+        ],
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------- Medelhavskost
+  {
+    id: 'medelhav',
+    name: 'Medelhavskost',
+    goal: 'Testa',
+    tagline: 'Som på en grekisk ö',
+    about:
+      'Fisk, olivolja, baljväxter, grönsaker, nötter och lite fetaost. Långa luncher rekommenderas men är inte obligatoriska. Den trenddiet som har mest forskning bakom sig.',
+    kcal: { training: 100, rest: -100 },
+    proteinPerKg: 1.7,
+    fatShare: 0.35,
+    fits: ['Du vill äta gott och hälsosamt', 'Du gillar fisk och grönsaker', 'Du vill ha en kost att leva med länge'],
+    science:
+      'Medelhavskost är en av de mest studerade kosterna och kopplas till lägre risk för hjärt-kärlsjukdom. Den fungerar fint ihop med träning eftersom den har gott om både kolhydrater och protein.',
+    tips: ['Olivolja som huvudsakligt fett.', 'Fisk minst två gånger i veckan.', 'En näve nötter om dagen.'],
+    menus: [
+      {
+        name: 'Dag A',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '07:30',
+            items: [['yoghurt', 2], ['notter', 0.5], ['honung', 0.5], ['bar', 1]],
+            note: 'Grekisk frukost: yoghurt, honung och valnötter.',
+          },
+          {
+            name: 'Lunch',
+            time: '12:30',
+            items: [['kikartor', 150], ['bulgur', 60], ['gronsaker', 200], ['feta', 40], ['olja', 1]],
+            note: 'Tabbouleh med kikärtor och feta.',
+          },
+          {
+            name: 'Före passet',
+            time: '16:00',
+            items: [['brod', 1], ['hummus', 2], ['apple', 1]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Middag',
+            time: '19:30',
+            items: [['lax', 175], ['potatis', 250], ['gronsaker', 150], ['oliver', 30], ['olja', 1]],
+            note: 'Ugnslax med citron, potatis och oliver.',
+          },
+        ],
+      },
+      {
+        name: 'Dag B',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '07:30',
+            items: [['agg', 2], ['brod', 2], ['gronsaker', 100], ['feta', 30]],
+          },
+          {
+            name: 'Lunch',
+            time: '12:30',
+            items: [['rakor', 150], ['pasta', 90], ['krossade', 150], ['olja', 1]],
+            note: 'Pasta med räkor, tomat och vitlök.',
+          },
+          {
+            name: 'Efter passet',
+            time: '17:30',
+            items: [['yoghurt', 2], ['dadlar', 3]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Middag',
+            time: '19:30',
+            items: [['kyckling', 175], ['quinoa', 60], ['gronsaker', 200], ['hummus', 2], ['notter', 0.5]],
+            note: 'Kycklingsouvlaki med quinoasallad och hummus.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // --------------------------------------------------------------------- Paleo
+  {
+    id: 'paleo',
+    name: 'Stenålderskost',
+    goal: 'Testa',
+    tagline: 'Paleo: ät som en jägare',
+    about:
+      'Ät bara sådant som fanns före jordbruket: kött, fisk, ägg, grönsaker, rotfrukter, frukt, bär och nötter. Inget bröd, ingen pasta, inga mejeriprodukter och inget socker. Jaga gärna din egen lunch, men affären går också bra.',
+    kcal: { training: 150, rest: -100 },
+    proteinPerKg: 2.0,
+    fatShare: 0.35,
+    fits: ['Du vill äta mer obearbetad mat', 'Du klarar dig utan mjölk och bröd', 'Du gillar enkel mat'],
+    science:
+      'Paleo leder ofta till att man äter mindre processad mat och mer grönsaker, vilket är bra. Att utesluta mejeri gör det svårare att få kalcium, och att stenåldersfolk åt så här är en förenkling. Sötpotatis och frukt gör att du orkar träna hårt.',
+    tips: ['Ät mycket rotfrukter på träningsdagar.', 'Utan mejeri: grönt, nötter och fisk med ben ger kalcium.'],
+    menus: [
+      {
+        name: 'Dag A',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '07:00',
+            items: [['agg', 3], ['sotpotatis', 150], ['gronsaker', 100], ['olja', 0.5]],
+            note: 'Ägg med stekt sötpotatis.',
+          },
+          {
+            name: 'Lunch',
+            time: '12:00',
+            items: [['kyckling', 175], ['gronsaker', 200], ['avokado', 0.5], ['notter', 0.5]],
+          },
+          {
+            name: 'Efter passet',
+            time: '17:00',
+            items: [['banan', 1], ['dadlar', 4], ['notter', 0.5]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Middag',
+            time: '19:00',
+            items: [['entrecote', 200], ['potatis', 250], ['broccoli', 150], ['olja', 1]],
+            note: 'Biff med ugnspotatis och broccoli.',
+          },
+        ],
+      },
+      {
+        name: 'Dag B',
+        meals: [
+          {
+            name: 'Frukost',
+            time: '07:00',
+            items: [['agg', 3], ['bar', 1.5], ['notter', 0.5]],
+          },
+          {
+            name: 'Lunch',
+            time: '12:00',
+            items: [['lax', 175], ['sotpotatis', 200], ['gronsaker', 150]],
+          },
+          {
+            name: 'Före passet',
+            time: '15:30',
+            items: [['apple', 1], ['banan', 1]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Middag',
+            time: '19:00',
+            items: [['flaskkott', 200], ['wokgront', 250], ['olja', 1]],
+            note: 'Fläskkarré med wokade grönsaker.',
+          },
+        ],
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------- En måltid om dagen
+  {
+    id: 'omad',
+    name: 'Krigardieten',
+    goal: 'Testa',
+    tagline: 'Småplock på dagen, en jättemåltid på kvällen',
+    about:
+      'Under dagen äter du bara lite frukt, kvarg eller ägg. På kvällen kommer en enda stor festmåltid där du äter dig mätt. Upplägget kommer från "Warrior Diet" och är inspirerat av hur krigare förr sägs ha ätit efter en dag i fält.',
+    kcal: { training: -200, rest: -400 },
+    proteinPerKg: 1.8,
+    fatShare: 0.3,
+    fits: ['Du vill ha en enkel dag utan matlådor', 'Du gillar att äta stora portioner', 'Du tränar på eftermiddagen'],
+    science:
+      'Det finns lite forskning på just krigardieten. Den fungerar som annan periodisk fasta: det är kalorierna som avgör. Det kan vara svårt att få i sig tillräckligt med protein på en enda måltid, och tunga morgonpass blir ofta jobbiga.',
+    tips: [
+      'Inte för dig som har eller har haft ätstörningar, är gravid eller har diabetes.',
+      'Lägg passet sent på eftermiddagen, precis före festmåltiden.',
+      'Börja festmåltiden med protein och grönsaker.',
+    ],
+    menus: [
+      {
+        name: 'Dag A',
+        meals: [
+          {
+            name: 'Småplock',
+            time: '10:00',
+            items: [['apple', 1], ['kvarg', 200]],
+          },
+          {
+            name: 'Småplock',
+            time: '14:00',
+            items: [['agg', 2], ['gronsaker', 100]],
+          },
+          {
+            name: 'Före passet',
+            time: '16:30',
+            items: [['banan', 1]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Festmåltid',
+            time: '19:00',
+            items: [['entrecote', 250], ['potatis', 400], ['gronsaker', 200], ['smor', 1], ['bar', 1.5], ['gradde', 0.5]],
+            note: 'Biff med potatis och sallad, och bär med grädde till efterrätt.',
+          },
+        ],
+      },
+      {
+        name: 'Dag B',
+        meals: [
+          {
+            name: 'Småplock',
+            time: '10:00',
+            items: [['bar', 1], ['skyr', 150]],
+          },
+          {
+            name: 'Småplock',
+            time: '14:00',
+            items: [['notter', 0.5], ['apple', 1]],
+          },
+          {
+            name: 'Före passet',
+            time: '16:30',
+            items: [['dadlar', 3]],
+            trainingOnly: true,
+          },
+          {
+            name: 'Festmåltid',
+            time: '19:00',
+            items: [['kyckling', 250], ['ris', 120], ['wokgront', 300], ['olja', 1.5], ['kvarg', 150], ['honung', 0.5]],
+            note: 'Stor kycklingwok, och kvarg med honung till efterrätt.',
           },
         ],
       },

@@ -53,6 +53,16 @@ export default function DietScreen() {
         </Muted>
       </Card>
 
+      {plan.science && (
+        <View style={styles.science}>
+          <View style={styles.scienceHead}>
+            <Ionicons name="flask-outline" size={18} color="#f2c14e" />
+            <Text style={styles.scienceTitle}>Vad säger forskningen?</Text>
+          </View>
+          <Text style={styles.body}>{plan.science}</Text>
+        </View>
+      )}
+
       <Card>
         <H2>Passar dig som</H2>
         {plan.fits.map((f) => (
@@ -140,6 +150,9 @@ const styles = StyleSheet.create({
   macroNum: { color: colors.text, fontSize: 28, lineHeight: 32, fontFamily: fonts.display },
   fit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
   fitText: { color: colors.text, fontSize: 15, flex: 1 },
+  science: { backgroundColor: '#2a2414', borderRadius: 20, padding: 16, gap: 6 },
+  scienceHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  scienceTitle: { color: '#f2c14e', fontSize: 20, fontFamily: fonts.display },
   section: {
     color: colors.muted,
     fontSize: 13,

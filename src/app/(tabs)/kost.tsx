@@ -8,12 +8,13 @@ import { setDayType, toggleMeal, useDietStore } from '../../lib/dietStore';
 import { ACTIVITY_LEVELS, DEFAULT_PROFILE, targets, tdee } from '../../lib/nutrition';
 import { colors, fonts } from '../../lib/theme';
 
-const GOALS: DietGoal[] = ['Bygga', 'Gå ner', 'Hålla vikten', 'Prestera'];
+const GOALS: DietGoal[] = ['Bygga', 'Gå ner', 'Hålla vikten', 'Prestera', 'Testa'];
 const GOAL_TITLE: Record<DietGoal, string> = {
   Bygga: 'Bygga muskler',
   'Gå ner': 'Gå ner i vikt',
   'Hålla vikten': 'Hålla vikten',
   Prestera: 'Prestera',
+  Testa: 'Roliga dieter att testa',
 };
 
 export default function Kost() {

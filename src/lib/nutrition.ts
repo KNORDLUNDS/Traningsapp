@@ -47,8 +47,13 @@ export function targets(plan: DietPlan, p: BodyProfile, day: DayType): Macros {
   const raw = tdee(p) + plan.kcal[day];
   const kcal = Math.round(Math.max(raw, minKcal(p)) / 50) * 50;
   const protein = Math.round(plan.proteinPerKg * p.weightKg);
-  const fat = Math.round((plan.fatShare * kcal) / 9);
-  const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+  let fat = Math.round((plan.fatShare * kcal) / 9);
+  let carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+  if (plan.maxCarbs != null && carbs > plan.maxCarbs) {
+    // Lågkolhydratkost: resten av energin kommer från fett.
+    carbs = plan.maxCarbs;
+    fat = Math.round((kcal - protein * 4 - carbs * 4) / 9);
+  }
   return { kcal, protein, carbs, fat };
 }
 
