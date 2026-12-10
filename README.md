@@ -19,7 +19,7 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 
 ### Gratis och Premium
 
-- **Gratis:** styrketräning, löpning, forum och Min träning.
+- **Gratis:** styrketräning, löpning, forum, Min träning och utmaningen Julkalendern.
 - **Premium, 99 kr/månad:** allt, inklusive **utmaningar** (Be a Navy SEAL, Ultraveckan), **kost** (kostscheman och fasta) och **recovery** (rehabprogram).
 
 Vad som ingår i Premium styrs på ett ställe, `src/data/premium.ts`. Se avsnittet *Premium* längre ner.
