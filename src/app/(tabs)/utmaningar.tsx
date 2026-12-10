@@ -10,7 +10,7 @@ export default function Challenges() {
   const { attempts } = useChallengeStore();
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Muted>Träna mot riktiga antagningskrav. Fler utmaningar kommer.</Muted>
+      <Muted>Träna mot riktiga antagningskrav eller testa dig själv en extrem vecka.</Muted>
       {challenges.map((c) => {
         const latest = attemptsFor(attempts, c.id)[0];
         return (

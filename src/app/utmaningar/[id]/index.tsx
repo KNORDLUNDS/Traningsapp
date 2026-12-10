@@ -48,6 +48,18 @@ export default function ChallengeScreen() {
         )}
       </View>
 
+      {c.warning && (
+        <Card style={styles.warning}>
+          <Text style={styles.warningTitle}>⚠ Säkerhetsvarning</Text>
+          <View style={{ height: 6 }} />
+          {c.warning.map((w) => (
+            <Text key={w} style={styles.warningText}>
+              • {w}
+            </Text>
+          ))}
+        </Card>
+      )}
+
       <Card>
         <H2>{c.testName}: kraven</H2>
         <View style={{ height: 4 }} />
@@ -65,12 +77,11 @@ export default function ChallengeScreen() {
 
       {!p ? (
         <Card>
-          <H2>Träningsprogram, {c.program.length} veckor</H2>
+          <H2>
+            Träningsprogram, {c.program.length} {c.periodLabel === 'Dag' ? 'dagar' : 'veckor'}
+          </H2>
           <View style={{ height: 4 }} />
-          <Muted>
-            3–4 pass i veckan med styrka, löpning och simning. Test vecka 1, 4 och 8. Alla mål räknas från ditt senaste
-            testresultat, så programmet blir tuffare när du blir starkare.
-          </Muted>
+          <Muted>{c.programIntro}</Muted>
           <View style={{ height: 14 }} />
           <Button title="Starta programmet" onPress={() => startChallenge(c.id)} />
         </Card>
@@ -79,7 +90,7 @@ export default function ChallengeScreen() {
           {next ? (
             <Card style={{ borderColor: gold }}>
               <Muted>
-                Vecka {next.week} · {next.focus} · nästa pass
+                {c.periodLabel} {next.week} · {next.focus} · nästa pass
               </Muted>
               <View style={{ height: 4 }} />
               <H1>{next.workout.name}</H1>
@@ -97,7 +108,9 @@ export default function ChallengeScreen() {
           {c.program.map((week) => (
             <Card key={week.week}>
               <View style={styles.weekHead}>
-                <H2>Vecka {week.week}</H2>
+                <H2>
+                  {c.periodLabel} {week.week}
+                </H2>
                 <Muted>{week.focus}</Muted>
               </View>
               <View style={{ height: 8 }} />
@@ -171,12 +184,16 @@ export default function ChallengeScreen() {
             {e.restAfter ? <Muted>Vila efteråt: {e.restAfter / 60} min.</Muted> : null}
           </View>
         ))}
-        <View style={{ height: 6 }} />
-        <H2>Övriga krav</H2>
-        <View style={{ height: 6 }} />
-        {c.otherRequirements.map((r) => (
-          <Muted key={r}>• {r}</Muted>
-        ))}
+        {c.otherRequirements.length > 0 && (
+          <>
+            <View style={{ height: 6 }} />
+            <H2>Övriga krav</H2>
+            <View style={{ height: 6 }} />
+            {c.otherRequirements.map((r) => (
+              <Muted key={r}>• {r}</Muted>
+            ))}
+          </>
+        )}
         <View style={{ height: 12 }} />
         <Muted>Källor:</Muted>
         {c.sources.map((s) => (
@@ -220,5 +237,8 @@ const styles = StyleSheet.create({
   wName: { color: colors.text, fontSize: 15 },
   chev: { color: colors.muted, fontSize: 22, paddingHorizontal: 4 },
   evName: { color: colors.text, fontSize: 15, fontWeight: '600', marginBottom: 2 },
+  warning: { borderColor: colors.danger, backgroundColor: 'rgba(255,92,92,0.08)' },
+  warningTitle: { color: colors.danger, fontSize: 16, fontWeight: '800' },
+  warningText: { color: colors.text, fontSize: 14, lineHeight: 20, marginBottom: 4 },
   link: { color: colors.accent, fontSize: 14, paddingVertical: 3 },
 });

@@ -171,7 +171,9 @@ function RunTile() {
 
 function ChallengeTile() {
   const { progress } = useChallengeStore();
-  const c = challenges[0];
+  // Visa den utmaning du senast startade, annars den första.
+  const started = Object.values(progress).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+  const c = challenges.find((x) => x.id === started[0]?.challengeId) ?? challenges[0];
   if (!c) return null;
   const total = c.program.reduce((s, w) => s + w.workouts.length, 0);
   const p = progress[c.id];
