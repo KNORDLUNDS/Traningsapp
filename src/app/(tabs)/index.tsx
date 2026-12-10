@@ -4,9 +4,10 @@ import { router } from 'expo-router';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BigNumber, Button, Card, H1, Muted } from '../../components/ui';
-import { challenges } from '../../data/challenges';
+import { Challenge, challenges } from '../../data/challenges';
 import { exerciseName } from '../../data/exercises';
 import { getSplit } from '../../data/splits';
+import { buildDoors, summarize } from '../../lib/advent';
 import { useChallengeStore } from '../../lib/challengeStore';
 import { formatClock, formatKm, formatPace, paceOf } from '../../lib/geo';
 import { runsThisWeek, useRunStore } from '../../lib/runStore';
@@ -175,6 +176,7 @@ function ChallengeTile() {
   const started = Object.values(progress).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
   const c = challenges.find((x) => x.id === started[0]?.challengeId) ?? challenges[0];
   if (!c) return null;
+  if (c.advent) return <AdventTile c={c} />;
   const total = c.program.reduce((s, w) => s + w.workouts.length, 0);
   const p = progress[c.id];
   const done = p ? Object.keys(p.done).length : 0;
@@ -195,6 +197,34 @@ function ChallengeTile() {
       ) : (
         <Ionicons name="chevron-forward" size={24} color={colors.accent} />
       )}
+    </Pressable>
+  );
+}
+
+function AdventTile({ c }: { c: Challenge }) {
+  const { progress } = useChallengeStore();
+  const { runs } = useRunStore();
+  const now = new Date();
+  const sum = summarize(c, buildDoors(c, runs, progress[c.id]?.done ?? {}, now), now);
+  const t = sum.today;
+  const line = t
+    ? t.state === 'done'
+      ? `Lucka ${t.day} klar! ${sum.doneCount} av ${c.advent!.days} luckor`
+      : `Lucka ${t.day}: spring ${t.day} km idag`
+    : sum.over
+      ? `${sum.doneCount} av ${c.advent!.days} luckor, ${sum.kmDone} km`
+      : `Startar om ${sum.daysUntilStart} dagar`;
+  return (
+    <Pressable
+      style={({ pressed }) => [styles.challenge, pressed && { opacity: 0.85 }]}
+      onPress={() => router.push({ pathname: '/utmaningar/[id]', params: { id: c.id } })}
+    >
+      <View style={{ flex: 1 }}>
+        <Muted>Utmaning</Muted>
+        <Text style={styles.challengeName}>{c.name}</Text>
+        <Text style={styles.tileSub}>{line}</Text>
+      </View>
+      <BigNumber value={sum.kmDone} unit="km" color={colors.accent} />
     </Pressable>
   );
 }
