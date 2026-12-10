@@ -1,16 +1,20 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GradeBadge } from '../../components/challengeUi';
 import { Muted } from '../../components/ui';
 import { challenges } from '../../data/challenges';
+import { isFreeInArea } from '../../data/premium';
 import { buildDoors, summarize } from '../../lib/advent';
 import { attemptsFor, gradeAttempt, useChallengeStore } from '../../lib/challengeStore';
+import { usePremium } from '../../lib/premium';
 import { useRunStore } from '../../lib/runStore';
 import { colors, fonts } from '../../lib/theme';
 
 export default function Challenges() {
   const { attempts, progress } = useChallengeStore();
   const { runs } = useRunStore();
+  const premium = usePremium();
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Muted>Träna mot riktiga antagningskrav, testa dig själv en extrem vecka eller spring julkalendern.</Muted>
@@ -27,6 +31,9 @@ export default function Challenges() {
               <Text style={styles.title}>{c.name}</Text>
               <Muted>{c.tagline}</Muted>
             </View>
+            {!premium.active && !isFreeInArea('utmaningar', c.id) && (
+              <Ionicons name="lock-closed" size={20} color={colors.muted} accessibilityLabel="Kräver Premium" />
+            )}
             {latest && <GradeBadge grade={gradeAttempt(c, latest)} small />}
             {advent && (advent.today || advent.doneCount > 0) && (
               <Text style={styles.advent}>

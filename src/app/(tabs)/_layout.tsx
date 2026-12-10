@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { ComponentProps } from 'react';
 import { ColorValue, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { premiumScreenLayout } from '../../components/premiumUi';
 import { colors, fonts } from '../../lib/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -16,7 +17,9 @@ function icon(name: IconName, active: IconName) {
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   return (
+    // Kost och Recovery visar Premium-sidan för gratiskonton (se src/data/premium.ts).
     <Tabs
+      screenLayout={premiumScreenLayout}
       screenOptions={{
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.text,

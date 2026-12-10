@@ -1,18 +1,24 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
+import { ComponentProps } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FastTile, KostHomeTile } from '../../components/dietUi';
+import { PremiumCard } from '../../components/premiumUi';
 import { RecoveryHomeTile } from '../../components/recoveryUi';
 import { BigNumber, Button, Card, H1, Muted } from '../../components/ui';
 import { Challenge, challenges } from '../../data/challenges';
 import { exerciseName } from '../../data/exercises';
+import { daysLabel, goalHeadline, mainGoal } from '../../data/goals';
+import { isFreeInArea } from '../../data/premium';
 import { getSplit } from '../../data/splits';
 import { buildDoors, summarize } from '../../lib/advent';
 import { useChallengeStore } from '../../lib/challengeStore';
+import { useGoals } from '../../lib/goals';
 import { formatClock, formatKm, formatPace, paceOf } from '../../lib/geo';
 import { runsThisWeek, useRunStore } from '../../lib/runStore';
+import { usePremium } from '../../lib/premium';
 import { useTracker } from '../../lib/runTracker';
 import { nextDayIndex, useStore } from '../../lib/store';
 import { colors, fonts, heroGradient } from '../../lib/theme';
@@ -23,6 +29,7 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', '
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { ready, sessions, activeSplitId } = useStore();
+  const premium = usePremium();
 
   if (!ready) {
     return (
@@ -39,10 +46,12 @@ export default function Home() {
     <ScrollView contentContainerStyle={[styles.container, { paddingTop: insets.top + 12 }]}>
       <View style={styles.brand}>
         <Image source={require('../../../assets/logo-mark.png')} style={styles.logo} />
-        <View>
+        <View style={{ flex: 1 }}>
           <Text style={styles.brandName}>NORDLUND</Text>
           <Text style={styles.brandSub}>ATHLETICS</Text>
         </View>
+        <IconButton icon="chatbubbles-outline" label="Forum" onPress={() => router.push('/forum')} />
+        <IconButton icon="person-circle-outline" label="Min träning" onPress={() => router.push('/profil')} />
       </View>
 
       <View>
@@ -64,12 +73,21 @@ export default function Home() {
         </Card>
       )}
 
+      <GoalsCard />
+
       <View style={styles.row}>
         <WeekTile />
         <RunTile />
       </View>
 
       <ChallengeTile />
+
+      {premium.ready && !premium.active && <PremiumCard />}
+
+      <View style={styles.row}>
+        <LinkTile icon="chatbubbles" title="Forum" sub="Diskutera och dela pass" onPress={() => router.push('/forum')} />
+        <LinkTile icon="person" title="Min träning" sub="Profil och följare" onPress={() => router.push('/profil')} />
+      </View>
 
       <FastTile compact />
 
@@ -81,6 +99,63 @@ export default function Home() {
         <Muted>Tips: styrka, löpning, utmaningar, kost och recovery har egna flikar längst ner.</Muted>
       )}
     </ScrollView>
+  );
+}
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+function IconButton({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={8}
+      style={({ pressed }) => [styles.iconButton, pressed && { opacity: 0.7 }]}
+    >
+      <Ionicons name={icon} size={24} color={colors.text} />
+    </Pressable>
+  );
+}
+
+function LinkTile({ icon, title, sub, onPress }: { icon: IconName; title: string; sub: string; onPress: () => void }) {
+  return (
+    <Pressable style={({ pressed }) => [styles.tile, pressed && { opacity: 0.85 }]} onPress={onPress}>
+      <Ionicons name={icon} size={22} color={colors.accent} />
+      <Text style={styles.linkTitle}>{title}</Text>
+      <Text style={styles.tileSub}>{sub}</Text>
+    </Pressable>
+  );
+}
+
+/** Mitt mål: svaren från frågorna efter att kontot skapades. Går att ändra här. */
+function GoalsCard() {
+  const { goals } = useGoals();
+  if (!goals) {
+    return (
+      <Pressable style={({ pressed }) => [styles.challenge, pressed && { opacity: 0.85 }]} onPress={() => router.push('/mal')}>
+        <View style={{ flex: 1 }}>
+          <Muted>Mitt mål</Muted>
+          <Text style={styles.goalTitle}>Vad vill du uppnå?</Text>
+          <Text style={styles.tileSub}>Svara på några frågor så föreslår appen ett upplägg.</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={24} color={colors.accent} />
+      </Pressable>
+    );
+  }
+  const g = mainGoal(goals.main);
+  return (
+    <Pressable style={({ pressed }) => [styles.challenge, pressed && { opacity: 0.85 }]} onPress={() => router.push('/mal')}>
+      <Text style={{ fontSize: 28 }}>{g.icon}</Text>
+      <View style={{ flex: 1 }}>
+        <Muted>Mitt mål</Muted>
+        <Text style={styles.goalTitle}>{goalHeadline(goals)}</Text>
+        <Text style={styles.tileSub}>
+          {daysLabel(goals.daysPerWeek)} pass i veckan · {goals.minutesPerSession} min
+        </Text>
+      </View>
+      <Text style={styles.tileLink}>Ändra</Text>
+    </Pressable>
   );
 }
 
@@ -180,9 +255,12 @@ function RunTile() {
 
 function ChallengeTile() {
   const { progress } = useChallengeStore();
+  const premium = usePremium();
+  // Utan Premium visas bara de utmaningar som är gratis (t.ex. Julkalendern).
+  const available = premium.active ? challenges : challenges.filter((x) => isFreeInArea('utmaningar', x.id));
   // Visa den utmaning du senast startade, annars den första.
   const started = Object.values(progress).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
-  const c = challenges.find((x) => x.id === started[0]?.challengeId) ?? challenges[0];
+  const c = started.map((p) => available.find((x) => x.id === p.challengeId)).find(Boolean) ?? available[0];
   if (!c) return null;
   if (c.advent) return <AdventTile c={c} />;
   const total = c.program.reduce((s, w) => s + w.workouts.length, 0);
@@ -261,6 +339,9 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 32 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
   logo: { width: 40, height: 40, borderRadius: 10 },
+  iconButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
+  linkTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginTop: 8 },
+  goalTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.displayHeavy, textTransform: 'uppercase' },
   brandName: { color: colors.text, fontSize: 22, lineHeight: 22, fontFamily: fonts.displayHeavy },
   brandSub: { color: colors.accent, fontSize: 11, fontFamily: fonts.display, letterSpacing: 3.5 },
   greeting: { color: colors.text, fontSize: 36, lineHeight: 40, fontFamily: fonts.displayHeavy },
