@@ -20,7 +20,7 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 ### Gratis och Premium
 
 - **Gratis:** styrketräning, löpning, forum och Min träning.
-- **Premium, 99 kr/månad:** allt, inklusive **utmaningar** (Be a Navy SEAL, Ultraveckan, Julkalendern) och **kost** (kostscheman och fasta).
+- **Premium, 99 kr/månad:** allt, inklusive **utmaningar** (Be a Navy SEAL, Ultraveckan, Julkalendern), **kost** (kostscheman och fasta) och **recovery** (rehabprogram).
 
 Vad som ingår i Premium styrs på ett ställe, `src/data/premium.ts`. Se avsnittet *Premium* längre ner.
 
@@ -123,7 +123,7 @@ Inloggningen använder Supabase Auth i samma projekt som forumet.
 
 ## Premium (99 kr/månad)
 
-Skärmar under `utmaningar/` och `kost/` låses automatiskt för den som inte har Premium och visar Premium-sidan i stället. Det görs av `premiumScreenLayout` i `src/app/_layout.tsx`. Har appen flikar (`src/app/(tabs)/_layout.tsx`), lägg till samma rad där: `<Tabs screenLayout={premiumScreenLayout} ...>`.
+Skärmar under `utmaningar/`, `kost/` och `recovery/` låses automatiskt för den som inte har Premium och visar Premium-sidan i stället. Det görs av `premiumScreenLayout` i `src/app/_layout.tsx`. Har appen flikar (`src/app/(tabs)/_layout.tsx`), lägg till samma rad där: `<Tabs screenLayout={premiumScreenLayout} ...>`.
 
 - **Premium-sidan** (`/premium`) visar pris, vad som ingår och vad som alltid är gratis. Den nås från startsidan och från *Min träning → Konto*.
 - **Flytta något mellan gratis och Premium:** ändra `PREMIUM_AREAS` i `src/data/premium.ts`.

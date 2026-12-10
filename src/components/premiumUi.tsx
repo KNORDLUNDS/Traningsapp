@@ -65,7 +65,7 @@ export function Paywall({ area }: { area: PremiumArea | null }) {
         <Text style={styles.lead}>
           {area
             ? `${area.description} Med Premium får du tillgång till allt i appen.`
-            : 'Utmaningar och kost ingår i Premium. Löpning och styrketräning är alltid gratis.'}
+            : 'Utmaningar, kost och recovery ingår i Premium. Löpning och styrketräning är alltid gratis.'}
         </Text>
         <View style={styles.priceRow}>
           <Text style={styles.price}>{PREMIUM_PRICE_SEK} kr</Text>
@@ -174,7 +174,7 @@ export function PremiumCard() {
             ? willRenew
               ? `Förnyas ${periodEnd ? formatDate(periodEnd) : ''}.`
               : `Uppsagd, gäller till ${periodEnd ? formatDate(periodEnd) : ''}.`
-            : `Utmaningar och kost ingår i Premium för ${PREMIUM_PRICE_LABEL}.`}
+            : `Utmaningar, kost och recovery ingår i Premium för ${PREMIUM_PRICE_LABEL}.`}
         </Text>
         <Button
           title={active ? 'Visa Premium' : 'Lås upp Premium'}

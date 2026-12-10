@@ -27,7 +27,7 @@ export default function RootLayout() {
  * Inloggad: resten av appen. Nya skärmar måste läggas till i det inloggade blocket nedan,
  * annars kan de nås utan inloggning.
  *
- * Premium: skärmar under utmaningar/ och kost/ (se PREMIUM_AREAS i src/data/premium.ts) låses
+ * Premium: skärmar under utmaningar/, kost/ och recovery/ (se PREMIUM_AREAS i src/data/premium.ts) låses
  * automatiskt av premiumScreenLayout och visar Premium-sidan för den som inte har Premium.
  */
 function RootStack() {

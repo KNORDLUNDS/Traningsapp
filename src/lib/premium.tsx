@@ -4,7 +4,7 @@ import { useAuth } from './auth';
 import { rest, supabaseOnline } from './supabase';
 
 /**
- * Premium (99 kr/månad): vem som har tillgång till utmaningar och kost.
+ * Premium (99 kr/månad): vem som har tillgång till utmaningar, kost och recovery.
  *
  * Sanningen ligger i tabellen public.subscriptions (supabase/premium.sql). Den kan bara skrivas av
  * servern, när App Store/Google Play meddelar att någon har betalt (se README, "Premium").

@@ -28,6 +28,11 @@ export const PREMIUM_AREAS: PremiumArea[] = [
     title: 'Kost',
     description: 'Kostscheman anpassade efter dig, måltidsplaner och fasta.',
   },
+  {
+    route: 'recovery',
+    title: 'Recovery',
+    description: 'Rehabprogram för vanliga skador, med pass och logg.',
+  },
 ];
 
 export const FREE_FEATURES: { title: string; description: string }[] = [
