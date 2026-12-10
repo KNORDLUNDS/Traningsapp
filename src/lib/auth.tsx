@@ -3,6 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import { ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { AuthError, AuthUser, CodePurpose, Session, authBackend } from './authApi';
+import { markGoalsPending } from './goalsStorage';
 import { connectAuth } from './supabase';
 
 /**
@@ -128,7 +129,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       hasPendingReset: pendingReset !== null,
       async signUp(email, password, name) {
         const s = await authBackend.signUp(email, password, name);
-        if (s) await setSession(s);
+        if (s) {
+          await markGoalsPending(s.user.id);
+          await setSession(s);
+        }
         return s === null;
       },
       async signIn(email, password) {
@@ -137,7 +141,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       async verifyCode(email, code, purpose) {
         const s = await authBackend.verify(email, code, purpose);
         if (purpose === 'recovery') setPendingReset(s);
-        else await setSession(s);
+        else {
+          // Nytt konto: frågorna om träningsmål visas innan resten av appen.
+          await markGoalsPending(s.user.id);
+          await setSession(s);
+        }
       },
       resendCode: (email, purpose) => authBackend.resend(email, purpose),
       requestPasswordReset: (email) => authBackend.requestReset(email),

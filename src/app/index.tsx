@@ -4,7 +4,9 @@ import { PremiumCard } from '../components/premiumUi';
 import { RunHomeCard } from '../components/runUi';
 import { Button, Card, H1, H2, Muted } from '../components/ui';
 import { exerciseName } from '../data/exercises';
+import { daysLabel, goalHeadline, mainGoal } from '../data/goals';
 import { getSplit } from '../data/splits';
+import { useGoals } from '../lib/goals';
 import { usePremium } from '../lib/premium';
 import { nextDayIndex, useStore } from '../lib/store';
 import { colors, formatDate } from '../lib/theme';
@@ -38,6 +40,8 @@ export default function Home() {
         <NextWorkout splitId={split.id} />
       )}
 
+      <GoalsCard />
+
       <RunHomeCard />
 
       {!premium.active && <PremiumCard />}
@@ -66,6 +70,40 @@ export default function Home() {
         </Muted>
       )}
     </ScrollView>
+  );
+}
+
+/** Mina mål: svaren från frågorna efter att kontot skapades. Går att ändra här. */
+function GoalsCard() {
+  const { goals } = useGoals();
+  if (!goals) {
+    return (
+      <Card>
+        <H2>Vad vill du uppnå?</H2>
+        <View style={{ height: 6 }} />
+        <Muted>Svara på några frågor om dina mål så föreslår appen ett upplägg.</Muted>
+        <View style={{ height: 12 }} />
+        <Button title="Sätt mina mål" variant="secondary" onPress={() => router.push('/mal')} />
+      </Card>
+    );
+  }
+  const g = mainGoal(goals.main);
+  return (
+    <Card>
+      <View style={styles.goalRow}>
+        <Text style={{ fontSize: 26 }}>{g.icon}</Text>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Muted>Mitt mål</Muted>
+          <Text style={styles.goalTitle}>{goalHeadline(goals)}</Text>
+          <Muted>
+            {daysLabel(goals.daysPerWeek)} pass i veckan · {goals.minutesPerSession} min
+          </Muted>
+        </View>
+        <Text style={styles.goalEdit} onPress={() => router.push('/mal')} accessibilityRole="button">
+          Ändra
+        </Text>
+      </View>
+    </Card>
   );
 }
 
@@ -132,6 +170,9 @@ const styles = StyleSheet.create({
   stat: { flex: 1, alignItems: 'center' },
   statValue: { color: colors.text, fontSize: 28, fontWeight: '700' },
   exLine: { color: colors.text, fontSize: 15, paddingVertical: 3 },
+  goalRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  goalTitle: { color: colors.text, fontSize: 17, fontWeight: '700' },
+  goalEdit: { color: colors.accent, fontSize: 15, fontWeight: '600', padding: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     color: colors.text,
