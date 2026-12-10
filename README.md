@@ -111,6 +111,14 @@ Appen börjar med en inloggningssida. Man skapar konto med **mejladress** och et
 - Du förblir inloggad när appen startas om. Förnyelsenyckeln sparas i telefonens säkra lagring (Keychain/Keystore).
 - Träningspassen sparas fortfarande i telefonen. Kontot styr profilen, följare och forumet.
 
+### Frågor om träningsmål efter nytt konto
+
+Direkt när kontot är bekräftat får man sex snabba frågor (`src/app/mal.tsx`): främsta mål, vad man mer vill få ut, hur van man är, pass i veckan och minuter per pass, vad man vill träna och ett konkret mål med egna ord. Sedan visas ett förslag på upplägg, t.ex. vilken split som passar och hur passen fördelas mellan styrka och löpning, och splitten kan väljas med ett tryck.
+
+- Frågorna går att hoppa över. Resten av appen går inte att nå förrän man svarat eller hoppat över.
+- Svaren syns som **Mitt mål** på startsidan och går att ändra där. De fyller i "Mitt mål just nu" och träningsformerna i Min träning.
+- Svaren sparas i telefonen per konto. Frågorna och förslagen finns i `src/data/goals.ts`.
+
 Utan Supabase körs inloggningen i **testläge**: kontot finns bara i telefonen och koden visas på skärmen i stället för att skickas.
 
 ### Slå på inloggning i Supabase

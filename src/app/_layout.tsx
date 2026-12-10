@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
 import { premiumScreenLayout } from '../components/premiumUi';
 import { AuthProvider, useAuth } from '../lib/auth';
+import { GoalsProvider, useGoals } from '../lib/goals';
 import { PremiumProvider } from '../lib/premium';
 import { StoreProvider } from '../lib/store';
 // Löpdelens GPS-motor måste laddas vid start (bakgrundsuppgiften definieras där).
@@ -14,8 +15,10 @@ export default function RootLayout() {
     <AuthProvider>
       <PremiumProvider>
         <StoreProvider>
-          <StatusBar style="light" />
-          <RootStack />
+          <GoalsProvider>
+            <StatusBar style="light" />
+            <RootStack />
+          </GoalsProvider>
         </StoreProvider>
       </PremiumProvider>
     </AuthProvider>
@@ -27,12 +30,16 @@ export default function RootLayout() {
  * Inloggad: resten av appen. Nya skärmar måste läggas till i det inloggade blocket nedan,
  * annars kan de nås utan inloggning.
  *
+ * Nytt konto: först frågorna om träningsmål (mal.tsx). Resten av appen går inte att nå förrän
+ * de är besvarade eller överhoppade (se src/lib/goals.tsx).
+ *
  * Premium: skärmar under utmaningar/, kost/ och recovery/ (se PREMIUM_AREAS i src/data/premium.ts) låses
  * automatiskt av premiumScreenLayout och visar Premium-sidan för den som inte har Premium.
  */
 function RootStack() {
   const { ready, user } = useAuth();
-  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
+  const goals = useGoals();
+  if (!ready || !goals.ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
   const signedIn = user !== null;
 
   return (
@@ -52,7 +59,7 @@ function RootStack() {
         <Stack.Screen name="(auth)/nytt-losenord" options={{ headerShown: false, title: 'Nytt lösenord' }} />
       </Stack.Protected>
 
-      <Stack.Protected guard={signedIn}>
+      <Stack.Protected guard={signedIn && !goals.needsGoals}>
         <Stack.Screen name="index" options={{ title: 'Träningsapp' }} />
         <Stack.Screen name="splits" options={{ title: 'Välj split' }} />
         <Stack.Screen name="pass" options={{ title: 'Pass', gestureEnabled: false }} />
@@ -73,6 +80,11 @@ function RootStack() {
         <Stack.Screen name="profil/folj" options={{ title: 'Följer' }} />
         <Stack.Screen name="profil/[id]" options={{ title: 'Profil' }} />
         <Stack.Screen name="premium" options={{ title: 'Premium' }} />
+      </Stack.Protected>
+
+      {/* Efter det inloggade blocket, så att en vanlig inloggning hamnar på startsidan och inte här. */}
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="mal" options={{ headerShown: false, title: 'Mina mål', gestureEnabled: !goals.needsGoals }} />
       </Stack.Protected>
     </Stack>
   );

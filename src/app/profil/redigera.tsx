@@ -4,7 +4,9 @@ import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { Chip, Field } from '../../components/forumUi';
 import { Button, Card, Muted } from '../../components/ui';
 import { loadForumName, saveForumName } from '../../lib/forumApi';
+import { goalHeadline } from '../../data/goals';
 import { useAuth } from '../../lib/auth';
+import { useGoals } from '../../lib/goals';
 import { deleteMyProfile, loadMyProfile, saveMyProfile } from '../../lib/profileApi';
 import { computeSummary } from '../../lib/profileStats';
 import { PROFILE_LIMITS, Profile, SPORTS } from '../../lib/profileTypes';
@@ -16,6 +18,7 @@ export default function RedigeraProfil() {
   const { sessions, activeSplitId } = useStore();
   const { runs } = useRunStore();
   const { user } = useAuth();
+  const { goals } = useGoals();
   const [existing, setExisting] = useState<Profile | null>(null);
   const [name, setName] = useState('');
   const [bio, setBio] = useState('');
@@ -37,6 +40,11 @@ export default function RedigeraProfil() {
         setIsPublic(p.isPublic);
       } else {
         setName(user?.name || forumName);
+        // Ny profil: börja med svaren från frågorna om träningsmål.
+        if (goals) {
+          setGoal(goalHeadline(goals));
+          setSports(goals.sports);
+        }
       }
     });
   }, []);
