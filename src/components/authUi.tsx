@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../lib/auth';
-import { ContactKind, authTestMode, formatContact } from '../lib/authApi';
+import { authTestMode } from '../lib/authApi';
 import { colors } from '../lib/theme';
 import { Button, Card } from './ui';
 
@@ -56,32 +56,6 @@ function Brand() {
   );
 }
 
-/** Väljer mellan mejl och telefonnummer. */
-export function ContactToggle({ value, onChange }: { value: ContactKind; onChange: (k: ContactKind) => void }) {
-  const options: { id: ContactKind; label: string }[] = [
-    { id: 'email', label: 'Mejl' },
-    { id: 'phone', label: 'Telefon' },
-  ];
-  return (
-    <View style={styles.toggle} accessibilityRole="tablist">
-      {options.map((o) => {
-        const active = o.id === value;
-        return (
-          <Pressable
-            key={o.id}
-            onPress={() => onChange(o.id)}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: active }}
-            style={[styles.toggleItem, active && styles.toggleItemActive]}
-          >
-            <Text style={[styles.toggleText, active && styles.toggleTextActive]}>{o.label}</Text>
-          </Pressable>
-        );
-      })}
-    </View>
-  );
-}
-
 export function Input({ label, error, ...props }: TextInputProps & { label: string; error?: string | null }) {
   return (
     <View style={{ gap: 6 }}>
@@ -98,21 +72,9 @@ export function Input({ label, error, ...props }: TextInputProps & { label: stri
   );
 }
 
-/** Fält för mejl eller telefon beroende på vad som är valt. */
-export function ContactInput({
-  kind,
-  value,
-  onChangeText,
-  error,
-}: {
-  kind: ContactKind;
-  value: string;
-  onChangeText: (v: string) => void;
-  error?: string | null;
-}) {
-  return kind === 'email' ? (
+export function EmailInput({ value, onChangeText, error }: { value: string; onChangeText: (v: string) => void; error?: string | null }) {
+  return (
     <Input
-      key="email"
       label="Mejladress"
       value={value}
       onChangeText={onChangeText}
@@ -122,19 +84,6 @@ export function ContactInput({
       autoComplete="email"
       textContentType="emailAddress"
       inputMode="email"
-      error={error}
-    />
-  ) : (
-    <Input
-      key="phone"
-      label="Telefonnummer"
-      value={value}
-      onChangeText={onChangeText}
-      placeholder="070-123 45 67"
-      keyboardType="phone-pad"
-      autoComplete="tel"
-      textContentType="telephoneNumber"
-      inputMode="tel"
       error={error}
     />
   );
@@ -241,11 +190,6 @@ const styles = StyleSheet.create({
   subtitle: { color: colors.muted, fontSize: 15, lineHeight: 21 },
   banner: { backgroundColor: '#ffb02026', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffb02066' },
   bannerText: { color: '#ffd27a', fontSize: 13, lineHeight: 18 },
-  toggle: { flexDirection: 'row', backgroundColor: colors.card, borderRadius: 12, padding: 4, borderWidth: 1, borderColor: colors.border },
-  toggleItem: { flex: 1, paddingVertical: 10, borderRadius: 9, alignItems: 'center' },
-  toggleItemActive: { backgroundColor: colors.cardAlt },
-  toggleText: { color: colors.muted, fontSize: 15, fontWeight: '600' },
-  toggleTextActive: { color: colors.text },
   label: { color: colors.muted, fontSize: 13, fontWeight: '600' },
   input: {
     backgroundColor: colors.card,
@@ -277,9 +221,7 @@ export function AccountCard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   if (!user) return null;
-  const contact = user.email
-    ? formatContact({ kind: 'email', value: user.email })
-    : formatContact({ kind: 'phone', value: user.phone ?? '' });
+  const contact = user.email;
 
   async function remove() {
     if (!confirm) return setConfirm(true);
