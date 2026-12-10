@@ -65,7 +65,7 @@ För att alla som har appen ska se samma forum behövs en databas. [Supabase](ht
    ```
 5. Starta om `npx expo start`. Den gula rutan om testläge försvinner när forumet är kopplat.
 
-Alla kan läsa och skriva, men ingen kan ändra eller ta bort andras inlägg via appen. Moderering (ta bort inlägg) görs i Supabase under **Table Editor → forum_posts**. Inloggning och rapportering av inlägg är nästa steg om appen ska ut till fler.
+Alla kan läsa och skriva, men ingen kan ändra eller ta bort andras inlägg via appen. Moderering (ta bort inlägg) görs i Supabase under **Table Editor → forum_posts**. Rapportering av inlägg är nästa steg om appen ska ut till fler.
 
 ## Min träning (profil och följare)
 
@@ -76,7 +76,7 @@ Under **Min träning** på startsidan sammanfattar du dig själv: namn, om mig, 
 
 Profilerna använder samma Supabase-projekt som forumet. Kör `supabase/profiles.sql` i SQL Editor efter `forum.sql`. Utan Supabase körs profilerna i testläge i telefonen, med några exempelpersoner att följa.
 
-Det finns ingen inloggning än. Telefonen skapar ett eget id och en hemlig nyckel, och servern kräver nyckeln för att ändra profilen eller följa någon. Byter man telefon följer profilen inte med, det löses när inloggning kommer.
+Profilen hör till ditt konto. Loggar du in i en ny telefon följer profilen med.
 
 ## Struktur
 
@@ -90,3 +90,23 @@ Det finns ingen inloggning än. Telefonen skapar ett eget id och en hemlig nycke
 - `src/data/forums.ts` – vilka forum som finns
 - `src/lib/forumApi.ts` – forumets lagring (Supabase eller lokalt)
 - `supabase/forum.sql` – databastabellen för forumet
+
+## Inloggning med mejl
+
+Appen börjar med en inloggningssida. Man skapar konto med **mejladress** och ett lösenord (minst 8 tecken, bokstäver och siffror). En kod skickas med mejl för att bekräfta att adressen är din.
+
+- **Logga in** med mejl och lösenord.
+- **Glömt lösenordet?** skickar en kod, och sedan väljer man ett nytt lösenord.
+- **Logga ut** och **Ta bort mitt konto** finns under Min träning.
+- Du förblir inloggad när appen startas om. Förnyelsenyckeln sparas i telefonens säkra lagring (Keychain/Keystore).
+- Träningspassen sparas fortfarande i telefonen. Kontot styr profilen, följare och forumet.
+
+Utan Supabase körs inloggningen i **testläge**: kontot finns bara i telefonen och koden visas på skärmen i stället för att skickas.
+
+### Slå på inloggning i Supabase
+
+Inloggningen använder Supabase Auth i samma projekt som forumet.
+
+1. Kör `supabase/profiles.sql` igen i SQL Editor (den kopplar profilerna till kontona). Profiler som skapades innan inloggningen fanns tas bort, de skapas igen när man loggat in.
+2. Under **Authentication → Sign In / Providers → Email** ska *Enable Email provider* och *Confirm email* vara på. Under **Authentication → Emails → Confirm signup** och **Reset password**, byt mallen så att den visar koden i stället för en länk, t.ex. `<p>Din kod: <strong>{{ .Token }}</strong></p>`. Supabase inbyggda mejl räcker för test (några få mejl i timmen). För riktig drift, lägg in en egen SMTP under **Authentication → Emails → SMTP Settings**.
+3. Starta om `npx expo start`. Den gula testlägesrutan på inloggningssidan försvinner när servern är kopplad.

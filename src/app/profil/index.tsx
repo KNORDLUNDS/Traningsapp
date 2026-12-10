@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { AccountCard } from '../../components/authUi';
 import { ProfileHeader, SummaryView } from '../../components/profileUi';
 import { Button, Card, H1, Muted } from '../../components/ui';
 import { getFollowCounts, loadMyProfile, profileOnline, saveMyProfile } from '../../lib/profileApi';
@@ -83,6 +84,8 @@ export default function MinTraning() {
         </Card>
         <Text style={styles.sectionTitle}>Så ser din sammanfattning ut just nu</Text>
         <SummaryView summary={summary} />
+        <Text style={styles.sectionTitle}>Konto</Text>
+        <AccountCard />
       </ScrollView>
     );
   }
@@ -142,6 +145,9 @@ export default function MinTraning() {
           ? 'Statistiken räknas från dina pass och uppdateras när du öppnar Min träning.'
           : 'Statistiken räknas från dina pass och stannar i telefonen så länge profilen är privat.'}
       </Muted>
+
+      <Text style={styles.sectionTitle}>Konto</Text>
+      <AccountCard />
     </ScrollView>
   );
 }
