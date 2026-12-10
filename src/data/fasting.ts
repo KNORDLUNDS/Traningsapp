@@ -132,8 +132,8 @@ export function getFastProtocol(id?: string | null): FastProtocol | undefined {
 }
 
 export const levelColors: Record<FastLevel, string> = {
-  Nybörjare: '#a6d84f',
-  Van: '#35c2b0',
-  Erfaren: '#f2c14e',
-  Extrem: '#ff5c5c',
+  Nybörjare: '#4f8f12',
+  Van: '#0f9e8c',
+  Erfaren: '#c08a00',
+  Extrem: '#e5484d',
 };

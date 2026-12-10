@@ -158,8 +158,8 @@ export default function MinTraning() {
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   container: { padding: 16, gap: 12, paddingBottom: 40 },
-  banner: { backgroundColor: '#ffb02026', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffb02066' },
-  bannerText: { color: '#ffd27a', fontSize: 13, lineHeight: 18 },
+  banner: { backgroundColor: '#fff4e0', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffd99a' },
+  bannerText: { color: '#8a5a00', fontSize: 13, lineHeight: 18 },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   switchTitle: { color: colors.text, fontSize: 16, fontWeight: '600' },
   buttons: { flexDirection: 'row', gap: 12 },

@@ -56,7 +56,7 @@ export default function DietScreen() {
       {plan.science && (
         <View style={styles.science}>
           <View style={styles.scienceHead}>
-            <Ionicons name="flask-outline" size={18} color="#f2c14e" />
+            <Ionicons name="flask-outline" size={18} color="#9a6b00" />
             <Text style={styles.scienceTitle}>Vad säger forskningen?</Text>
           </View>
           <Text style={styles.body}>{plan.science}</Text>
@@ -144,15 +144,15 @@ const styles = StyleSheet.create({
   bullet: { color: colors.text, fontSize: 15, lineHeight: 22, marginTop: 4 },
   row: { flexDirection: 'row', gap: 12 },
   target: { flex: 1, backgroundColor: colors.card, borderRadius: 20, padding: 14 },
-  targetNum: { color: kostColor, fontSize: 34, lineHeight: 38, fontFamily: fonts.display },
-  unit: { color: colors.muted, fontSize: 17, fontFamily: fonts.display },
+  targetNum: { color: kostColor, fontSize: 27, lineHeight: 30, fontFamily: fonts.display, letterSpacing: -0.5 },
+  unit: { color: colors.muted, fontSize: 14, fontFamily: fonts.display },
   macroRow: { flexDirection: 'row', gap: 8 },
-  macroNum: { color: colors.text, fontSize: 28, lineHeight: 32, fontFamily: fonts.display },
+  macroNum: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.display, letterSpacing: -0.5 },
   fit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
   fitText: { color: colors.text, fontSize: 15, flex: 1 },
-  science: { backgroundColor: '#2a2414', borderRadius: 20, padding: 16, gap: 6 },
+  science: { backgroundColor: '#fbf3dc', borderRadius: 20, padding: 16, gap: 6 },
   scienceHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  scienceTitle: { color: '#f2c14e', fontSize: 20, fontFamily: fonts.display },
+  scienceTitle: { color: '#9a6b00', fontSize: 16, fontFamily: fonts.display },
   section: {
     color: colors.muted,
     fontSize: 13,

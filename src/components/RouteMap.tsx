@@ -50,8 +50,8 @@ export function RouteMap({ route, live, position, style, interactive = true }: P
         showsMyLocationButton={false}
         showsCompass={false}
         toolbarEnabled={false}
-        userInterfaceStyle="dark"
-        customMapStyle={Platform.OS === 'android' ? darkMapStyle : undefined}
+        userInterfaceStyle="light"
+        customMapStyle={Platform.OS === 'android' ? lightMapStyle : undefined}
         scrollEnabled={interactive}
         zoomEnabled={interactive}
         rotateEnabled={false}
@@ -82,29 +82,21 @@ export function RouteMap({ route, live, position, style, interactive = true }: P
 }
 
 const styles = StyleSheet.create({
-  wrap: { overflow: 'hidden', backgroundColor: '#1a1d24' },
+  wrap: { overflow: 'hidden', backgroundColor: '#e9e6df' },
   dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: '#ffffff' },
   recenter: {
     position: 'absolute',
     right: 12,
     bottom: 12,
-    backgroundColor: 'rgba(15,17,21,0.85)',
+    backgroundColor: 'rgba(255,255,255,0.92)',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 16,
   },
-  recenterText: { color: '#f2f4f8', fontWeight: '600' },
+  recenterText: { color: '#16181d', fontWeight: '600' },
 });
 
-const darkMapStyle = [
-  { elementType: 'geometry', stylers: [{ color: '#1d2027' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#8a93a6' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#1d2027' }] },
+const lightMapStyle = [
   { featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] },
-  { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1f2b24' }] },
-  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2c313c' }] },
-  { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#22262e' }] },
-  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#3a4050' }] },
   { featureType: 'transit', stylers: [{ visibility: 'off' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0e1a26' }] },
 ];

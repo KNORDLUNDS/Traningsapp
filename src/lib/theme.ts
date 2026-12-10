@@ -1,26 +1,32 @@
-/** Design A: "Mörk & kraftfull". Grafit, stora siffror och en röd-orange accent. */
+/** Design "Ljus & luftig": varm ljus bakgrund, vita kort, blå accent och mjuka rundade former. */
 export const colors = {
-  bg: '#0e0f12',
-  card: '#191b20',
-  cardAlt: '#23262d',
-  border: '#24272e',
-  text: '#f4f5f7',
-  muted: '#8b909b',
-  accent: '#ff4d2e',
-  accentDeep: '#d81f45',
-  accentSoft: '#3a1a16',
+  bg: '#f4f2ee',
+  card: '#ffffff',
+  cardAlt: '#eceae4',
+  border: '#e4e1da',
+  text: '#16181d',
+  muted: '#6f737c',
+  accent: '#1f3fff',
+  accentDeep: '#1530d6',
+  accentSoft: '#e6eaff',
   accentText: '#ffffff',
-  success: '#2fbf71',
-  danger: '#ff5c5c',
+  /** Andra färg, t.ex. framsteg i utmaningar. */
+  warm: '#ff7a1a',
+  warmSoft: '#fff1e8',
+  success: '#1f9d5b',
+  danger: '#e5484d',
 };
 
-/** Gradient för stora "hero"-kort (dagens pass). */
-export const heroGradient = [colors.accent, colors.accentDeep] as const;
+/** Mjuk skugga för kort på den ljusa bakgrunden. */
+export const shadow = {
+  boxShadow: '0px 1px 2px rgba(22, 24, 29, 0.04), 0px 6px 20px rgba(22, 24, 29, 0.06)',
+} as const;
 
 /** Rubriktypsnitt (laddas i src/app/_layout.tsx). */
 export const fonts = {
-  display: 'BarlowCondensed_700Bold',
-  displayHeavy: 'BarlowCondensed_800ExtraBold',
+  display: 'SpaceGrotesk_700Bold',
+  displayHeavy: 'SpaceGrotesk_700Bold',
+  medium: 'SpaceGrotesk_500Medium',
 };
 
 export function formatDate(iso: string): string {

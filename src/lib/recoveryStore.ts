@@ -131,6 +131,6 @@ export function sessionsLast7Days(logs: RehabLog[]): number {
 export function painColor(p: number | null, colors: { success: string; danger: string; muted: string }): string {
   if (p == null) return colors.muted;
   if (p <= 3) return colors.success;
-  if (p <= 5) return '#e0b33a';
+  if (p <= 5) return '#c08a00';
   return colors.danger;
 }

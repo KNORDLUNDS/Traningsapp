@@ -57,6 +57,6 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     padding: 18,
   },
-  advent: { color: colors.accent, fontSize: 26, fontFamily: fonts.displayHeavy },
-  title: { color: colors.text, fontSize: 30, lineHeight: 32, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginBottom: 4 },
+  advent: { color: colors.accent, fontSize: 21, fontFamily: fonts.displayHeavy, letterSpacing: -0.5 },
+  title: { color: colors.text, fontSize: 24, lineHeight: 26, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, marginBottom: 4 },
 });

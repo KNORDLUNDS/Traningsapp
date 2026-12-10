@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12 },
   row: { flexDirection: 'row', gap: 12 },
   stat: { flex: 1, alignItems: 'center' },
-  statValue: { color: colors.text, fontSize: 40, lineHeight: 44, fontFamily: fonts.display },
+  statValue: { color: colors.text, fontSize: 32, lineHeight: 35, fontFamily: fonts.display, letterSpacing: -0.5 },
   exLine: { color: colors.text, fontSize: 15, paddingVertical: 3 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {

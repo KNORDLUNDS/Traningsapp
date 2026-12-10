@@ -23,17 +23,17 @@ export default function TabLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: fonts.displayHeavy, fontSize: 28, textTransform: 'uppercase' },
+        headerTitleStyle: { fontFamily: fonts.displayHeavy, letterSpacing: -0.8, fontSize: 26 },
         headerTitleAlign: 'left',
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.bg },
         tabBarStyle: {
-          backgroundColor: colors.bg,
+          backgroundColor: colors.card,
           borderTopColor: colors.border,
           height: 60 + insets.bottom,
         },
         tabBarActiveTintColor: colors.accent,
-        tabBarInactiveTintColor: '#5f646e',
+        tabBarInactiveTintColor: '#a0a3aa',
         // Sju flikar: etiketten får vara lite bredare än fliken så att den inte kapas på smala telefoner.
         tabBarLabel: ({ color, children }) => (
           <Text numberOfLines={1} style={{ color, width: 52, minWidth: 52, textAlign: 'center', fontSize: 10, lineHeight: 14, fontWeight: '600' }}>

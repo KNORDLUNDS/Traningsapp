@@ -169,8 +169,8 @@ const styles = StyleSheet.create({
   activeCard: { borderLeftWidth: 4, borderLeftColor: kostColor },
   todayCard: { borderLeftWidth: 4, borderLeftColor: kostColor, padding: 18 },
   kcalRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: 2 },
-  title: { color: colors.text, fontSize: 26, lineHeight: 28, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginBottom: 2 },
-  kcal: { color: kostColor, fontSize: 26, lineHeight: 28, fontFamily: fonts.display },
+  title: { color: colors.text, fontSize: 21, lineHeight: 22, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, marginBottom: 2 },
+  kcal: { color: kostColor, fontSize: 21, lineHeight: 22, fontFamily: fonts.display, letterSpacing: -0.5 },
   badge: { borderWidth: 1.5, borderColor: kostColor, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
   badgeText: { color: kostColor, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
   prompt: {
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     padding: 16,
   },
-  promptTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.display },
+  promptTitle: { color: colors.text, fontSize: 18, lineHeight: 21, fontFamily: fonts.display },
   edit: { color: kostColor, fontSize: 15, fontWeight: '700' },
   notice: {
     flexDirection: 'row',

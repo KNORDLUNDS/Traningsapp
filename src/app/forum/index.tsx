@@ -93,8 +93,8 @@ export default function ForumOversikt() {
 
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 40 },
-  banner: { backgroundColor: '#3a3019', borderRadius: 12, padding: 12 },
-  bannerText: { color: '#ffd27a', fontSize: 13, lineHeight: 18 },
+  banner: { backgroundColor: '#fff4e0', borderRadius: 12, padding: 12 },
+  bannerText: { color: '#8a5a00', fontSize: 13, lineHeight: 18 },
   error: { color: colors.danger },
   group: { gap: 4, marginTop: 8 },
   groupTitle: { color: colors.text, fontSize: 20, fontWeight: '700' },

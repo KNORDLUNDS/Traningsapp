@@ -7,7 +7,7 @@ import { LegalLinks } from './LegalLinks';
 import { colors, formatDate } from '../lib/theme';
 import { Button, Card } from './ui';
 
-const GOLD = '#f5c451';
+const GOLD = '#e8a800';
 
 /**
  * Låser en skärm bakom Premium. Används automatiskt för alla skärmar under PREMIUM_AREAS
@@ -239,8 +239,8 @@ const styles = StyleSheet.create({
   mark: { fontSize: 16, width: 18, textAlign: 'center', marginTop: 1 },
   featureTitle: { color: colors.text, fontSize: 15, fontWeight: '600' },
   featureText: { color: colors.muted, fontSize: 14, lineHeight: 19 },
-  banner: { backgroundColor: '#ffb02026', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffb02066' },
-  bannerText: { color: '#ffd27a', fontSize: 13, lineHeight: 18 },
+  banner: { backgroundColor: '#fff4e0', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffd99a' },
+  bannerText: { color: '#8a5a00', fontSize: 13, lineHeight: 18 },
   error: { color: colors.danger, fontSize: 14 },
   small: { color: colors.muted, fontSize: 12, lineHeight: 17, textAlign: 'center' },
 });

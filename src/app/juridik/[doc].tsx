@@ -37,7 +37,7 @@ export default function Juridik() {
 
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 14, paddingBottom: 48 },
-  title: { color: colors.text, fontSize: 34, lineHeight: 38, fontFamily: fonts.displayHeavy, textTransform: 'uppercase' },
+  title: { color: colors.text, fontSize: 27, lineHeight: 30, fontFamily: fonts.displayHeavy, letterSpacing: -0.5 },
   heading: { color: colors.text, fontSize: 17, fontWeight: '700', marginTop: 6 },
   body: { color: colors.text, fontSize: 15, lineHeight: 22 },
 });

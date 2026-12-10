@@ -127,8 +127,8 @@ const styles = StyleSheet.create({
     flex: 1,
     minWidth: 0,
     color: colors.text,
-    fontSize: 30,
-    fontFamily: fonts.display,
+    fontSize: 24,
+    fontFamily: fonts.display, letterSpacing: -0.5,
     paddingVertical: 4,
   },
   unit: { color: colors.muted, fontSize: 15 },
@@ -155,5 +155,5 @@ const styles = StyleSheet.create({
   radioOn: { borderColor: kostColor, backgroundColor: kostColor },
   levelName: { color: colors.text, fontSize: 16, fontWeight: '700' },
   result: { flexDirection: 'row', gap: 12 },
-  num: { color: colors.text, fontSize: 34, lineHeight: 38, fontFamily: fonts.display },
+  num: { color: colors.text, fontSize: 27, lineHeight: 30, fontFamily: fonts.display, letterSpacing: -0.5 },
 });

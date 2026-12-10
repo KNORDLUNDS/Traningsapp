@@ -13,6 +13,6 @@ export function RouteMap({ route, style }: { route: LatLon[][]; live?: boolean; 
 }
 
 const styles = StyleSheet.create({
-  wrap: { backgroundColor: '#1a1d24', overflow: 'hidden' },
-  note: { position: 'absolute', left: 10, bottom: 8, color: '#9aa3b5', fontSize: 12 },
+  wrap: { backgroundColor: '#e9e6df', overflow: 'hidden' },
+  note: { position: 'absolute', left: 10, bottom: 8, color: '#6f737c', fontSize: 12 },
 });

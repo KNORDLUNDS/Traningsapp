@@ -8,8 +8,8 @@ import { colors, fonts } from '../lib/theme';
 import { Muted } from './ui';
 
 /** Recoverys egen, lugnare accentfärg. */
-export const recoveryColor = '#35c2b0';
-export const recoverySoft = '#14302d';
+export const recoveryColor = '#0f9e8c';
+export const recoverySoft = '#e0f5f2';
 
 export const painScaleColors = { success: colors.success, danger: colors.danger, muted: colors.muted };
 
@@ -27,7 +27,7 @@ export function PainPicker({ value, onChange }: { value: number | null; onChange
               onPress={() => onChange(on ? null : i)}
               style={[styles.painDot, { borderColor: c }, on && { backgroundColor: c }]}
             >
-              <Text style={[styles.painNum, on && { color: colors.bg }]}>{i}</Text>
+              <Text style={[styles.painNum, on && { color: colors.accentText }]}>{i}</Text>
             </Pressable>
           );
         })}
@@ -93,8 +93,8 @@ export function HoldTimer({ seconds, onDone }: { seconds: number; onDone?: () =>
       onPress={() => (running ? (stop(), setLeft(null)) : start())}
       style={({ pressed }) => [styles.timer, running && styles.timerOn, pressed && { opacity: 0.8 }]}
     >
-      <Ionicons name={running ? 'stop' : 'timer-outline'} size={16} color={running ? colors.bg : recoveryColor} />
-      <Text style={[styles.timerText, running && { color: colors.bg }]}>
+      <Ionicons name={running ? 'stop' : 'timer-outline'} size={16} color={running ? colors.accentText : recoveryColor} />
+      <Text style={[styles.timerText, running && { color: colors.accentText }]}>
         {running ? `${left} s` : left === 0 ? 'Klart! Igen' : `${seconds} s`}
       </Text>
     </Pressable>
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
     borderLeftWidth: 4,
     borderLeftColor: recoveryColor,
   },
-  tileName: { color: colors.text, fontSize: 28, lineHeight: 30, fontFamily: fonts.displayHeavy, textTransform: 'uppercase' },
+  tileName: { color: colors.text, fontSize: 22, lineHeight: 24, fontFamily: fonts.displayHeavy, letterSpacing: -0.5 },
   tileSub: { color: colors.muted, fontSize: 14, marginTop: 2 },
-  tilePain: { fontSize: 34, lineHeight: 38, fontFamily: fonts.display },
+  tilePain: { fontSize: 27, lineHeight: 30, fontFamily: fonts.display, letterSpacing: -0.5 },
 });

@@ -113,8 +113,8 @@ const styles = StyleSheet.create({
     padding: 18,
   },
   activeCard: { borderLeftWidth: 4, borderLeftColor: recoveryColor },
-  title: { color: colors.text, fontSize: 28, lineHeight: 30, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginBottom: 2 },
-  pain: { fontSize: 32, lineHeight: 36, fontFamily: fonts.display },
+  title: { color: colors.text, fontSize: 22, lineHeight: 24, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, marginBottom: 2 },
+  pain: { fontSize: 26, lineHeight: 29, fontFamily: fonts.display, letterSpacing: -0.5 },
   badge: { borderWidth: 1.5, borderColor: recoveryColor, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
   badgeText: { color: recoveryColor, fontSize: 11, fontWeight: '800', letterSpacing: 1 },
 });

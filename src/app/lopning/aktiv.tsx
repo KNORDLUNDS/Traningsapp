@@ -136,8 +136,8 @@ function StepCard({ t }: { t: TrackerState }) {
 
   let feedback: { text: string; color: string } | null = null;
   if (target && t.currentPace) {
-    if (t.currentPace < target[0]) feedback = { text: 'Lite för snabbt', color: '#4fb3ff' };
-    else if (t.currentPace > target[1]) feedback = { text: 'Öka lite', color: '#ffb020' };
+    if (t.currentPace < target[0]) feedback = { text: 'Lite för snabbt', color: '#2f80ed' };
+    else if (t.currentPace > target[1]) feedback = { text: 'Öka lite', color: '#d98200' };
     else feedback = { text: 'Perfekt tempo', color: colors.success };
   }
 
@@ -186,13 +186,13 @@ function GpsBadge({ accuracy, searching }: { accuracy: number | null; searching:
   let color: string = colors.success;
   if (searching || accuracy == null) {
     text = 'Söker GPS…';
-    color = '#ffb020';
+    color = '#d98200';
   } else if (accuracy > 30) {
     text = 'GPS svag';
     color = colors.danger;
   } else if (accuracy > 15) {
     text = 'GPS ok';
-    color = '#ffb020';
+    color = '#d98200';
   }
   return (
     <View style={styles.gps}>
@@ -222,11 +222,11 @@ const styles = StyleSheet.create({
   stepCard: { backgroundColor: colors.card, borderRadius: 14, padding: 14, borderWidth: 2, gap: 6 },
   stepHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   zonePill: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 10 },
-  zonePillText: { color: '#0f1115', fontWeight: '800', fontSize: 12 },
+  zonePillText: { color: '#ffffff', fontWeight: '800', fontSize: 12 },
   stepCount: { color: colors.muted, fontSize: 13 },
   stepTitle: { color: colors.text, fontSize: 20, fontWeight: '700' },
   stepMain: { flexDirection: 'row', alignItems: 'flex-end' },
-  remaining: { color: colors.text, fontSize: 44, lineHeight: 48, fontFamily: fonts.displayHeavy, fontVariant: ['tabular-nums'] },
+  remaining: { color: colors.text, fontSize: 35, lineHeight: 38, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
   target: { color: colors.text, fontSize: 20, fontWeight: '700', fontVariant: ['tabular-nums'] },
   stepSub: { color: colors.muted, fontSize: 13 },
   progressTrack: { height: 6, borderRadius: 3, backgroundColor: colors.cardAlt, overflow: 'hidden' },

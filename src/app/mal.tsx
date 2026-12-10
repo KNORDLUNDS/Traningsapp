@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 14,
   },
-  optionSelected: { borderColor: colors.accent, backgroundColor: '#1b2740' },
+  optionSelected: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   optionIcon: { fontSize: 24 },
   optionTitle: { color: colors.text, fontSize: 16, fontWeight: '600' },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },

@@ -61,8 +61,8 @@ export default function RehabProgramScreen() {
           const isCurrent = current?.phase === i;
           return (
             <Pressable key={p.name} onPress={() => setPicked(i)} style={[styles.phaseTab, on && styles.phaseTabOn]}>
-              <Text style={[styles.phaseNum, on && { color: colors.bg }]}>FAS {i + 1}</Text>
-              <Text style={[styles.phaseName, on && { color: colors.bg }]} numberOfLines={1}>
+              <Text style={[styles.phaseNum, on && { color: colors.accentText }]}>FAS {i + 1}</Text>
+              <Text style={[styles.phaseName, on && { color: colors.accentText }]} numberOfLines={1}>
                 {p.name}
               </Text>
               {isCurrent && <View style={[styles.currentDot, on && { backgroundColor: colors.bg }]} />}
@@ -166,9 +166,9 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 40 },
   body: { color: colors.text, fontSize: 15, lineHeight: 22 },
   bullet: { color: colors.text, fontSize: 15, lineHeight: 22, marginTop: 4 },
-  flags: { borderWidth: 1, borderColor: '#5a2323', backgroundColor: '#1f1416' },
+  flags: { borderWidth: 1, borderColor: '#f5c2c2', backgroundColor: '#fdecec' },
   flagHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  flagTitle: { color: colors.danger, fontSize: 20, fontFamily: fonts.display },
+  flagTitle: { color: colors.danger, fontSize: 16, fontFamily: fonts.display },
   phaseTabs: { flexDirection: 'row', gap: 8 },
   phaseTab: {
     flex: 1,
@@ -216,5 +216,5 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   logDate: { color: colors.text, fontSize: 15, fontWeight: '600' },
-  logPain: { fontSize: 22, fontFamily: fonts.display },
+  logPain: { fontSize: 18, fontFamily: fonts.display },
 });

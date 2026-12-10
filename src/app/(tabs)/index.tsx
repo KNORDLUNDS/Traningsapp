@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ComponentProps } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -21,7 +20,7 @@ import { runsThisWeek, useRunStore } from '../../lib/runStore';
 import { usePremium } from '../../lib/premium';
 import { useTracker } from '../../lib/runTracker';
 import { nextDayIndex, useStore } from '../../lib/store';
-import { colors, fonts, heroGradient } from '../../lib/theme';
+import { colors, fonts, shadow } from '../../lib/theme';
 
 const DAY_NAMES = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
@@ -47,8 +46,8 @@ export default function Home() {
       <View style={styles.brand}>
         <Image source={require('../../../assets/logo-mark.png')} style={styles.logo} />
         <View style={{ flex: 1 }}>
-          <Text style={styles.brandName}>NORDLUND</Text>
-          <Text style={styles.brandSub}>ATHLETICS</Text>
+          <Text style={styles.brandName}>Nordlund</Text>
+          <Text style={styles.brandSub}>Athletics</Text>
         </View>
         <IconButton icon="chatbubbles-outline" label="Forum" onPress={() => router.push('/forum')} />
         <IconButton icon="person-circle-outline" label="Min träning" onPress={() => router.push('/profil')} />
@@ -168,7 +167,7 @@ function NextWorkoutHero({ splitId }: { splitId: string }) {
   const rest = day.exercises.length - shown.length;
 
   return (
-    <LinearGradient colors={heroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+    <View style={styles.hero}>
       <Text style={styles.heroKicker}>{split.name} · nästa pass</Text>
       <Text style={styles.heroTitle}>{day.name}</Text>
       {shown.map((e) => (
@@ -183,7 +182,7 @@ function NextWorkoutHero({ splitId }: { splitId: string }) {
       >
         <Text style={styles.heroButtonText}>Starta pass</Text>
       </Pressable>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -338,47 +337,47 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg },
   container: { padding: 16, gap: 12, paddingBottom: 32 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
-  logo: { width: 40, height: 40, borderRadius: 10 },
-  iconButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center' },
-  linkTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginTop: 8 },
-  goalTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.displayHeavy, textTransform: 'uppercase' },
-  brandName: { color: colors.text, fontSize: 22, lineHeight: 22, fontFamily: fonts.displayHeavy },
-  brandSub: { color: colors.accent, fontSize: 11, fontFamily: fonts.display, letterSpacing: 3.5 },
-  greeting: { color: colors.text, fontSize: 36, lineHeight: 40, fontFamily: fonts.displayHeavy },
-  hero: { borderRadius: 24, padding: 18 },
-  heroKicker: { color: 'rgba(255,255,255,0.85)', fontSize: 13, fontWeight: '600' },
+  logo: { width: 40, height: 40, borderRadius: 12 },
+  iconButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.card, alignItems: 'center', justifyContent: 'center', ...shadow },
+  linkTitle: { color: colors.text, fontSize: 18, lineHeight: 21, fontFamily: fonts.displayHeavy, marginTop: 8 },
+  goalTitle: { color: colors.text, fontSize: 18, lineHeight: 21, fontFamily: fonts.displayHeavy },
+  brandName: { color: colors.text, fontSize: 17, lineHeight: 20, fontFamily: fonts.displayHeavy, letterSpacing: -0.2 },
+  brandSub: { color: colors.muted, fontSize: 12, fontWeight: '500', letterSpacing: 0.3 },
+  greeting: { color: colors.text, fontSize: 34, lineHeight: 40, fontFamily: fonts.displayHeavy, letterSpacing: -1 },
+  hero: { borderRadius: 24, padding: 22, backgroundColor: colors.accent, boxShadow: '0px 10px 24px rgba(31, 63, 255, 0.25)' },
+  heroKicker: { color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' },
   heroTitle: {
     color: '#fff',
-    fontSize: 56,
-    lineHeight: 58,
+    fontSize: 32,
+    lineHeight: 36,
     fontFamily: fonts.displayHeavy,
-    textTransform: 'uppercase',
+    letterSpacing: -0.8,
     marginTop: 2,
     marginBottom: 6,
   },
-  heroLine: { color: '#fff', fontSize: 15, lineHeight: 24 },
-  heroButton: { backgroundColor: '#fff', borderRadius: 14, paddingVertical: 15, alignItems: 'center', marginTop: 14 },
-  heroButtonText: { color: colors.accentDeep, fontSize: 16, fontWeight: '800' },
+  heroLine: { color: 'rgba(255,255,255,0.85)', fontSize: 15, lineHeight: 24 },
+  heroButton: { backgroundColor: '#fff', borderRadius: 999, paddingVertical: 15, alignItems: 'center', marginTop: 18 },
+  heroButtonText: { color: colors.accent, fontSize: 16, fontWeight: '700' },
   row: { flexDirection: 'row', gap: 12 },
-  tile: { flex: 1, backgroundColor: colors.card, borderRadius: 20, padding: 14 },
+  tile: { flex: 1, backgroundColor: colors.card, borderRadius: 24, padding: 16, ...shadow },
   tileSub: { color: colors.muted, fontSize: 13, marginTop: 2 },
   tileLink: { color: colors.accent, fontSize: 14, fontWeight: '700', marginTop: 8 },
   bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 4, marginTop: 8, height: 48 },
-  bar: { width: '100%', borderRadius: 3 },
+  bar: { width: '100%', borderRadius: 4 },
   barLabel: { color: colors.muted, fontSize: 10, fontWeight: '600' },
   challenge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     backgroundColor: colors.card,
-    borderRadius: 20,
-    padding: 16,
+    borderRadius: 24,
+    padding: 18,
+    ...shadow,
   },
   challengeName: {
     color: colors.text,
-    fontSize: 24,
-    lineHeight: 28,
+    fontSize: 19,
+    lineHeight: 22,
     fontFamily: fonts.displayHeavy,
-    textTransform: 'uppercase',
   },
 });

@@ -374,7 +374,7 @@ async function startLocationSource(): Promise<'background' | 'foreground'> {
           foregroundService: {
             notificationTitle: 'Löptur pågår',
             notificationBody: 'Nordlund Athletics mäter din runda med GPS.',
-            notificationColor: '#ff4d2e',
+            notificationColor: '#1f3fff',
             killServiceOnDestroy: true,
           },
         });

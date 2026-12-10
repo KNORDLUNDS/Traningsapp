@@ -377,7 +377,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
     marginVertical: 12,
   },
-  countdown: { color: colors.text, fontSize: 56, lineHeight: 60, fontFamily: fonts.displayHeavy, textAlign: 'center', fontVariant: ['tabular-nums'] },
+  countdown: { color: colors.text, fontSize: 45, lineHeight: 48, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, textAlign: 'center', fontVariant: ['tabular-nums'] },
   tapper: {
     height: 200,
     borderRadius: 16,
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tapCount: { fontSize: 110, lineHeight: 116, fontFamily: fonts.displayHeavy, fontVariant: ['tabular-nums'] },
+  tapCount: { fontSize: 88, lineHeight: 93, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
   adjRow: { flexDirection: 'row', justifyContent: 'center', gap: 12, marginTop: 12 },
   adj: {
     color: colors.text,

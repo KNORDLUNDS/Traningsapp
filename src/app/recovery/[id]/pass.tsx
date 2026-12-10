@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   checkOn: { backgroundColor: recoveryColor },
-  checkMark: { color: colors.bg, fontWeight: '900', fontSize: 15 },
+  checkMark: { color: colors.accentText, fontWeight: '900', fontSize: 15 },
   itemTitle: { color: colors.text, fontSize: 17, fontWeight: '700' },
   dose: { color: recoveryColor, fontSize: 14, fontWeight: '700', marginVertical: 2 },
   warn: { color: colors.danger, fontSize: 14, lineHeight: 20 },

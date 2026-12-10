@@ -20,9 +20,9 @@ import { colors, fonts } from '../lib/theme';
 import { Muted } from './ui';
 
 /** Kosts egen accentfärg. */
-export const kostColor = '#a6d84f';
-export const kostSoft = '#232d16';
-const macroColors = { protein: '#ff7a59', carbs: kostColor, fat: '#f2c14e' };
+export const kostColor = '#4f8f12';
+export const kostSoft = '#eaf4dc';
+const macroColors = { protein: '#f2603c', carbs: kostColor, fat: '#d9a400' };
 
 /** Allt som behövs för att visa en dag i ett schema. */
 export function useDietDay(plan: DietPlan | undefined, opts?: { day?: DayType; menu?: 0 | 1; date?: Date }) {
@@ -121,7 +121,7 @@ export function MealCard({ meal, done, onToggle }: { meal: ScaledMeal; done?: bo
         </View>
         {onToggle && (
           <Pressable onPress={onToggle} hitSlop={10} style={[styles.check, done && styles.checkOn]}>
-            {done && <Ionicons name="checkmark" size={20} color={colors.bg} />}
+            {done && <Ionicons name="checkmark" size={20} color={colors.accentText} />}
           </Pressable>
         )}
       </View>
@@ -154,7 +154,7 @@ export function Segment<T extends string | number>({
         const on = o.value === value;
         return (
           <Pressable key={String(o.value)} onPress={() => onChange(o.value)} style={[styles.segBtn, on && styles.segOn]}>
-            <Text style={[styles.segText, on && { color: colors.bg }]}>{o.label}</Text>
+            <Text style={[styles.segText, on && { color: colors.accentText }]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -234,8 +234,8 @@ function RunningFastTile() {
 
 const styles = StyleSheet.create({
   fastTile: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: 20, padding: 16 },
-  fastTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.display },
-  fastClock: { color: colors.text, fontSize: 40, lineHeight: 44, fontFamily: fonts.displayHeavy, fontVariant: ['tabular-nums'] },
+  fastTitle: { color: colors.text, fontSize: 18, lineHeight: 21, fontFamily: fonts.display },
+  fastClock: { color: colors.text, fontSize: 32, lineHeight: 35, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
   macroHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
   macroLabel: { color: colors.text, fontSize: 14, fontWeight: '600' },
   macroValue: { color: colors.muted, fontSize: 14, fontVariant: ['tabular-nums'] },
@@ -247,8 +247,8 @@ const styles = StyleSheet.create({
   meal: { backgroundColor: colors.card, borderRadius: 20, padding: 16, gap: 8 },
   mealDone: { opacity: 0.55 },
   mealHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  mealTime: { color: kostColor, fontSize: 20, fontFamily: fonts.display, width: 52 },
-  mealName: { color: colors.text, fontSize: 20, lineHeight: 24, fontFamily: fonts.display },
+  mealTime: { color: kostColor, fontSize: 16, fontFamily: fonts.display, width: 52 },
+  mealName: { color: colors.text, fontSize: 16, lineHeight: 19, fontFamily: fonts.display },
   trainingTag: { color: colors.accent, fontSize: 11, fontFamily: undefined, fontWeight: '800', letterSpacing: 1 },
   mealMacros: { color: colors.muted, fontSize: 13, marginTop: 1 },
   check: {
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     borderLeftWidth: 4,
     borderLeftColor: kostColor,
   },
-  tileName: { color: colors.text, fontSize: 26, lineHeight: 28, fontFamily: fonts.displayHeavy, textTransform: 'uppercase' },
+  tileName: { color: colors.text, fontSize: 21, lineHeight: 22, fontFamily: fonts.displayHeavy, letterSpacing: -0.5 },
   tileSub: { color: colors.muted, fontSize: 14, marginTop: 2 },
-  tileKcal: { color: kostColor, fontSize: 34, lineHeight: 38, fontFamily: fonts.display },
+  tileKcal: { color: kostColor, fontSize: 27, lineHeight: 30, fontFamily: fonts.display, letterSpacing: -0.5 },
 });

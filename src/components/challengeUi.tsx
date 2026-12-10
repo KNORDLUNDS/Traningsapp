@@ -15,7 +15,7 @@ import {
 import { colors } from '../lib/theme';
 import { Card, H2, Muted } from './ui';
 
-export const gold = '#e0b33a';
+export const gold = '#c08a00';
 
 export const gradeColor: Record<Grade, string> = {
   elite: gold,

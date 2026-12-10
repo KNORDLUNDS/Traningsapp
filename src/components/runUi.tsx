@@ -117,9 +117,9 @@ const styles = StyleSheet.create({
   buttonBig: { paddingVertical: 20, borderRadius: 16 },
   buttonText: { color: '#ffffff', fontSize: 16, fontWeight: '700' },
   stat: { flex: 1, alignItems: 'center' },
-  statValue: { color: colors.text, fontSize: 32, lineHeight: 36, fontFamily: fonts.display, fontVariant: ['tabular-nums'] },
-  statValueBig: { fontSize: 76, lineHeight: 80, fontFamily: fonts.displayHeavy },
-  statUnit: { fontSize: 18, color: colors.muted, fontFamily: fonts.display },
+  statValue: { color: colors.text, fontSize: 26, lineHeight: 29, fontFamily: fonts.display, letterSpacing: -0.5, fontVariant: ['tabular-nums'] },
+  statValueBig: { fontSize: 61, lineHeight: 64, fontFamily: fonts.displayHeavy, letterSpacing: -0.5 },
+  statUnit: { fontSize: 14, color: colors.muted, fontFamily: fonts.display },
   statLabel: { color: colors.muted, fontSize: 13, marginTop: 2 },
   row: {
     backgroundColor: colors.card,

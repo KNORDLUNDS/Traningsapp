@@ -61,7 +61,7 @@ function Dot({ x, y, color, size }: { x: number; y: number; color: string; size:
         borderRadius: size / 2,
         backgroundColor: color,
         borderWidth: 2,
-        borderColor: '#0f1115',
+        borderColor: '#ffffff',
       }}
     />
   );

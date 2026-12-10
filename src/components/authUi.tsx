@@ -13,7 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../lib/auth';
 import { authTestMode } from '../lib/authApi';
-import { colors } from '../lib/theme';
+import { colors, fonts } from '../lib/theme';
 import { Button, Card } from './ui';
 import { LegalLinks } from './LegalLinks';
 
@@ -50,8 +50,8 @@ function Brand() {
         <Text style={styles.logoText}>N</Text>
       </View>
       <View>
-        <Text style={styles.brandName}>NORDLUND</Text>
-        <Text style={styles.brandSub}>ATHLETICS</Text>
+        <Text style={styles.brandName}>Nordlund</Text>
+        <Text style={styles.brandSub}>Athletics</Text>
       </View>
     </View>
   );
@@ -183,14 +183,14 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   container: { flexGrow: 1, padding: 24, gap: 20, paddingBottom: 40, maxWidth: 480, width: '100%', alignSelf: 'center' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12, marginBottom: 8 },
-  logo: { width: 44, height: 44, borderRadius: 10, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
-  logoText: { color: colors.accentText, fontSize: 28, fontWeight: '900', fontStyle: 'italic' },
-  brandName: { color: colors.text, fontSize: 22, fontWeight: '900', letterSpacing: 0.5 },
-  brandSub: { color: colors.accent, fontSize: 11, fontWeight: '700', letterSpacing: 4 },
+  logo: { width: 44, height: 44, borderRadius: 13, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
+  logoText: { color: colors.accentText, fontSize: 26, fontFamily: fonts.display },
+  brandName: { color: colors.text, fontSize: 20, fontFamily: fonts.display, letterSpacing: -0.3 },
+  brandSub: { color: colors.muted, fontSize: 13, fontWeight: '500', letterSpacing: 0.3 },
   title: { color: colors.text, fontSize: 32, fontWeight: '800' },
   subtitle: { color: colors.muted, fontSize: 15, lineHeight: 21 },
-  banner: { backgroundColor: '#ffb02026', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffb02066' },
-  bannerText: { color: '#ffd27a', fontSize: 13, lineHeight: 18 },
+  banner: { backgroundColor: '#fff4e0', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ffd99a' },
+  bannerText: { color: '#8a5a00', fontSize: 13, lineHeight: 18 },
   label: { color: colors.muted, fontSize: 13, fontWeight: '600' },
   input: {
     backgroundColor: colors.card,
@@ -209,8 +209,8 @@ const styles = StyleSheet.create({
   primaryText: { color: colors.accentText, fontSize: 17, fontWeight: '700' },
   link: { color: colors.accent, fontSize: 15, fontWeight: '600' },
   switchRow: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', marginTop: 4 },
-  errorBox: { backgroundColor: '#ff5c5c1f', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#ff5c5c55' },
-  errorText: { color: '#ff9a9a', fontSize: 14, lineHeight: 19 },
+  errorBox: { backgroundColor: '#fdecec', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: '#f5c2c2' },
+  errorText: { color: '#b42318', fontSize: 14, lineHeight: 19 },
   infoBox: { backgroundColor: colors.card, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: colors.border },
   infoText: { color: colors.muted, fontSize: 14, lineHeight: 19 },
 });

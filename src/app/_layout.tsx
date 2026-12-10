@@ -1,5 +1,5 @@
-import { BarlowCondensed_700Bold } from '@expo-google-fonts/barlow-condensed/700Bold';
-import { BarlowCondensed_800ExtraBold } from '@expo-google-fonts/barlow-condensed/800ExtraBold';
+import { SpaceGrotesk_500Medium } from '@expo-google-fonts/space-grotesk/500Medium';
+import { SpaceGrotesk_700Bold } from '@expo-google-fonts/space-grotesk/700Bold';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -15,8 +15,8 @@ import { colors, fonts } from '../lib/theme';
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    [fonts.display]: BarlowCondensed_700Bold,
-    [fonts.displayHeavy]: BarlowCondensed_800ExtraBold,
+    [fonts.display]: SpaceGrotesk_700Bold,
+    [fonts.medium]: SpaceGrotesk_500Medium,
   });
 
   // Vänta på typsnitten (men starta ändå om de av någon anledning inte går att ladda).
@@ -27,7 +27,7 @@ export default function RootLayout() {
       <PremiumProvider>
         <StoreProvider>
           <GoalsProvider>
-            <StatusBar style="light" />
+            <StatusBar style="dark" />
             <RootStack />
           </GoalsProvider>
         </StoreProvider>
@@ -60,7 +60,7 @@ function RootStack() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontFamily: fonts.display, fontSize: 22 },
+        headerTitleStyle: { fontFamily: fonts.display, fontSize: 18 },
         headerShadowVisible: false,
         headerBackButtonDisplayMode: 'minimal',
         contentStyle: { backgroundColor: colors.bg },

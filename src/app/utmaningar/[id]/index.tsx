@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 40 },
   hero: { backgroundColor: colors.card, borderRadius: 22, padding: 18 },
   heroKicker: { color: gold, fontSize: 12, fontWeight: '800', letterSpacing: 2 },
-  heroTitle: { color: colors.text, fontSize: 38, lineHeight: 40, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginTop: 4, marginBottom: 8 },
+  heroTitle: { color: colors.text, fontSize: 30, lineHeight: 32, fontFamily: fonts.displayHeavy, letterSpacing: -0.5, marginTop: 4, marginBottom: 8 },
   heroText: { color: colors.muted, fontSize: 14, lineHeight: 20 },
   heroStatus: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
   weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },

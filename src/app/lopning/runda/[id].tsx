@@ -74,8 +74,8 @@ export default function Runda() {
             let hit: string | null = null;
             let hitColor: string = colors.muted;
             if (s.targetPace && pace) {
-              if (pace < s.targetPace[0]) [hit, hitColor] = ['snabbare än mål', '#4fb3ff'];
-              else if (pace > s.targetPace[1]) [hit, hitColor] = ['långsammare än mål', '#ffb020'];
+              if (pace < s.targetPace[0]) [hit, hitColor] = ['snabbare än mål', '#2f80ed'];
+              else if (pace > s.targetPace[1]) [hit, hitColor] = ['långsammare än mål', '#d98200'];
               else [hit, hitColor] = ['i mål', colors.success];
             }
             return (
