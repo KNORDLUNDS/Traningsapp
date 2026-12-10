@@ -33,6 +33,16 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 - **Pass med checklista** och timer för övningar med hålltid. Skatta smärtan 0–10 före och efter, och följ kurvan över tid.
 - Programmen ersätter inte vården.
 
+### Kost
+
+- **Sju kostscheman:** Bygga muskler, Växtbaserad styrka, Gå ner i fett, Periodisk fasta 16:8, Balans, Uthållighet och Bränsle för hård utbildning (för Be a Navy SEAL och Ultraveckan).
+- **Roliga dieter att testa:** Carnivore, Keto, Medelhavskost, Stenålderskost (paleo) och Krigardieten, var och en med en ärlig ruta om vad forskningen säger.
+- **Fasta:** fastetimer med tio längder, från 12:12 och 16:8 till OMAD, 24, 36, 48 och 72 timmar. Visar tid kvar, vad som händer i kroppen just nu och vad som kommer härnäst, varningar för långa fastor och historik över dina fastor. Startsidan visar timern när en fasta pågår.
+- **Ditt energibehov:** fyll i kön, ålder, längd, vikt och aktivitetsnivå. Appen räknar ut underhållsbehovet (Mifflin–St Jeor) och anpassar alla scheman.
+- **Träningsdag och vilodag:** mer energi och mat runt passet på träningsdagar, lite mindre på vilodagar.
+- **Riktig mat i gram och dl:** två menyer per schema (dag A och dag B) som växlar. Portionerna skalas så att dagen hamnar på ditt mål i kcal och protein.
+- **Idag:** följ ett schema och bocka av måltiderna. Startsidan visar hur mycket du ätit av dagens kcal och protein.
+
 All data sparas lokalt i telefonen.
 
 ## Köra appen i mobilen
@@ -67,4 +77,6 @@ Appen väljer själv: i en egen build körs GPS i bakgrunden (med en notis på A
 - `src/app/lopning/` – löpskärmar (översikt, upplägg, pågående runda, detaljer)
 - `src/lib/runTracker.ts` – GPS-motorn (filtrering, km-tider, intervallsteg, röst)
 - `src/data/runWorkouts.ts` – löppassen (lägg till egna här)
+- `src/data/diets.ts` och `src/data/foods.ts` – kostscheman och livsmedel (lägg till egna här)
+- `src/lib/nutrition.ts` – energibehov, makron och portionsskalning
 - `src/data/recovery.ts` – rehabprogrammen i Recovery (lägg till egna här)
