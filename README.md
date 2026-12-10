@@ -67,6 +67,17 @@ För att alla som har appen ska se samma forum behövs en databas. [Supabase](ht
 
 Alla kan läsa och skriva, men ingen kan ändra eller ta bort andras inlägg via appen. Moderering (ta bort inlägg) görs i Supabase under **Table Editor → forum_posts**. Inloggning och rapportering av inlägg är nästa steg om appen ska ut till fler.
 
+## Min träning (profil och följare)
+
+Under **Min träning** på startsidan sammanfattar du dig själv: namn, om mig, mål just nu och vad du tränar. Appen lägger till statistik, personliga rekord och senaste passen automatiskt.
+
+- **Offentlig:** alla kan hitta dig under *Hitta personer*, se profilen och följa dig.
+- **Privat:** bara du ser profilen och ingen kan följa dig (befintliga följare tas bort). Statistiken skickas inte till servern. Du kan fortfarande följa andra.
+
+Profilerna använder samma Supabase-projekt som forumet. Kör `supabase/profiles.sql` i SQL Editor efter `forum.sql`. Utan Supabase körs profilerna i testläge i telefonen, med några exempelpersoner att följa.
+
+Det finns ingen inloggning än. Telefonen skapar ett eget id och en hemlig nyckel, och servern kräver nyckeln för att ändra profilen eller följa någon. Byter man telefon följer profilen inte med, det löses när inloggning kommer.
+
 ## Struktur
 
 - `src/app/` – skärmar (Expo Router)

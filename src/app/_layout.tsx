@@ -26,6 +26,11 @@ export default function RootLayout() {
         <Stack.Screen name="forum/[forumId]" options={{ title: 'Forum' }} />
         <Stack.Screen name="forum/trad/[id]" options={{ title: 'Tråd' }} />
         <Stack.Screen name="forum/ny" options={{ title: 'Nytt inlägg' }} />
+        <Stack.Screen name="profil/index" options={{ title: 'Min träning' }} />
+        <Stack.Screen name="profil/redigera" options={{ title: 'Redigera profil' }} />
+        <Stack.Screen name="profil/hitta" options={{ title: 'Hitta personer' }} />
+        <Stack.Screen name="profil/folj" options={{ title: 'Följer' }} />
+        <Stack.Screen name="profil/[id]" options={{ title: 'Profil' }} />
       </Stack>
     </StoreProvider>
   );

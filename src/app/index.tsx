@@ -48,6 +48,7 @@ export default function Home() {
         </Card>
       </View>
 
+      <Button title="Min träning" variant="secondary" onPress={() => router.push('/profil')} />
       <Button title="Forum" variant="secondary" onPress={() => router.push('/forum')} />
       <Button title="Historik" variant="secondary" onPress={() => router.push('/historik')} />
       <Button title="Framsteg per övning" variant="secondary" onPress={() => router.push('/framsteg')} />
