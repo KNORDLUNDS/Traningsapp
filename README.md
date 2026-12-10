@@ -101,11 +101,11 @@ Profilen hör till ditt konto. Loggar du in i en ny telefon följer profilen med
 - `src/lib/premium.tsx`, `src/components/premiumUi.tsx` – Premium-status, Premium-sidan och låset
 - `supabase/premium.sql` – prenumerationerna
 
-## Inloggning (mejl eller telefon)
+## Inloggning med mejl
 
-Appen börjar med en inloggningssida. Man skapar konto med **mejl eller telefonnummer** och ett lösenord (minst 8 tecken, bokstäver och siffror). En kod skickas med mejl eller sms för att bekräfta att adressen eller numret är ditt.
+Appen börjar med en inloggningssida. Man skapar konto med **mejladress** och ett lösenord (minst 8 tecken, bokstäver och siffror). En kod skickas med mejl för att bekräfta att adressen är din.
 
-- **Logga in** med mejl eller telefon och lösenord. Svenska nummer kan skrivas som 070-123 45 67.
+- **Logga in** med mejl och lösenord.
 - **Glömt lösenordet?** skickar en kod, och sedan väljer man ett nytt lösenord.
 - **Logga ut** och **Ta bort mitt konto** finns under Min träning.
 - Du förblir inloggad när appen startas om. Förnyelsenyckeln sparas i telefonens säkra lagring (Keychain/Keystore).
@@ -118,9 +118,8 @@ Utan Supabase körs inloggningen i **testläge**: kontot finns bara i telefonen 
 Inloggningen använder Supabase Auth i samma projekt som forumet.
 
 1. Kör `supabase/profiles.sql` igen i SQL Editor (den kopplar profilerna till kontona). Profiler som skapades innan inloggningen fanns tas bort, de skapas igen när man loggat in.
-2. **Mejl:** under **Authentication → Sign In / Providers → Email** ska *Enable Email provider* och *Confirm email* vara på. Under **Authentication → Emails → Confirm signup** och **Reset password**, byt mallen så att den visar koden i stället för en länk, t.ex. `<p>Din kod: <strong>{{ .Token }}</strong></p>`. Supabase inbyggda mejl räcker för test (några få mejl i timmen). För riktig drift, lägg in en egen SMTP under **Authentication → Emails → SMTP Settings**.
-3. **Telefon:** under **Authentication → Sign In / Providers → Phone**, slå på *Enable Phone provider* och *Confirm phone*, och välj en sms-leverantör (t.ex. Twilio, MessageBird eller Vonage). Sms kostar pengar hos leverantören, Supabase skickar inga sms själv.
-4. Starta om `npx expo start`. Den gula testlägesrutan på inloggningssidan försvinner när servern är kopplad.
+2. Under **Authentication → Sign In / Providers → Email** ska *Enable Email provider* och *Confirm email* vara på. Under **Authentication → Emails → Confirm signup** och **Reset password**, byt mallen så att den visar koden i stället för en länk, t.ex. `<p>Din kod: <strong>{{ .Token }}</strong></p>`. Supabase inbyggda mejl räcker för test (några få mejl i timmen). För riktig drift, lägg in en egen SMTP under **Authentication → Emails → SMTP Settings**.
+3. Starta om `npx expo start`. Den gula testlägesrutan på inloggningssidan försvinner när servern är kopplad.
 
 ## Premium (99 kr/månad)
 

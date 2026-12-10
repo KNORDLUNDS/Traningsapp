@@ -3,15 +3,15 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { AuthScreen, ErrorBox, InfoBox, PrimaryButton, TextLink } from '../../components/authUi';
 import { useAuth } from '../../lib/auth';
-import { CodePurpose, Contact, ContactKind, authTestMode, formatContact, testModeCode } from '../../lib/authApi';
+import { CodePurpose, authTestMode, testModeCode } from '../../lib/authApi';
 import { colors } from '../../lib/theme';
 
 const RESEND_SECONDS = 60;
 
-/** Ange koden som skickats med mejl eller sms. */
+/** Ange koden som skickats med mejl. */
 export default function Verifiera() {
-  const params = useLocalSearchParams<{ kind: ContactKind; value: string; purpose: CodePurpose }>();
-  const contact: Contact = { kind: params.kind === 'phone' ? 'phone' : 'email', value: params.value ?? '' };
+  const params = useLocalSearchParams<{ email: string; purpose: CodePurpose }>();
+  const email = params.email ?? '';
   const purpose: CodePurpose = params.purpose === 'recovery' ? 'recovery' : 'signup';
   const { verifyCode, resendCode } = useAuth();
   const [code, setCode] = useState('');
@@ -19,7 +19,7 @@ export default function Verifiera() {
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [wait, setWait] = useState(RESEND_SECONDS);
-  const [testCode, setTestCode] = useState(() => testModeCode(contact, purpose));
+  const [testCode, setTestCode] = useState(() => testModeCode(email, purpose));
 
   useEffect(() => {
     if (wait <= 0) return;
@@ -35,7 +35,7 @@ export default function Verifiera() {
     }
     setBusy(true);
     try {
-      await verifyCode(contact, code, purpose);
+      await verifyCode(email, code, purpose);
       // Nytt konto: inloggad och appen byter själv till startsidan. Glömt lösenord: välj ett nytt.
       if (purpose === 'recovery') router.replace('/nytt-losenord');
     } catch (e) {
@@ -48,20 +48,18 @@ export default function Verifiera() {
     setError(null);
     setInfo(null);
     try {
-      await resendCode(contact, purpose);
+      await resendCode(email, purpose);
       setWait(RESEND_SECONDS);
       setCode('');
-      setTestCode(testModeCode(contact, purpose));
-      setInfo(contact.kind === 'email' ? 'Vi har skickat en ny kod till din mejl.' : 'Vi har skickat ett nytt sms.');
+      setTestCode(testModeCode(email, purpose));
+      setInfo('Vi har skickat en ny kod till din mejl.');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Kunde inte skicka en ny kod.');
     }
   }
 
-  const where = contact.kind === 'email' ? 'mejlet vi skickade till' : 'sms:et vi skickade till';
-
   return (
-    <AuthScreen title="Ange koden" subtitle={`Skriv koden från ${where} ${formatContact(contact)}.`}>
+    <AuthScreen title="Ange koden" subtitle={`Skriv koden från mejlet vi skickade till ${email}.`}>
       {authTestMode && testCode && (
         <InfoBox>
           Testläge, inget skickas. Din kod är <Text style={{ color: colors.text, fontWeight: '700' }}>{testCode}</Text>
@@ -91,8 +89,8 @@ export default function Verifiera() {
         ) : (
           <TextLink title="Skicka en ny kod" onPress={resend} />
         )}
-        {contact.kind === 'email' && <Text style={styles.muted}>Hittar du inte mejlet? Titta i skräpposten.</Text>}
-        <TextLink title={contact.kind === 'email' ? 'Ändra mejladress' : 'Ändra telefonnummer'} onPress={() => router.back()} />
+        <Text style={styles.muted}>Hittar du inte mejlet? Titta i skräpposten.</Text>
+        <TextLink title="Ändra mejladress" onPress={() => router.back()} />
       </View>
     </AuthScreen>
   );

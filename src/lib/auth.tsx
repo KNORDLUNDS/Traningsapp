@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { ReactNode, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform } from 'react-native';
-import { AuthError, AuthUser, CodePurpose, Contact, Session, authBackend } from './authApi';
+import { AuthError, AuthUser, CodePurpose, Session, authBackend } from './authApi';
 import { connectAuth } from './supabase';
 
 /**
@@ -44,12 +44,12 @@ type AuthContextValue = {
   ready: boolean;
   user: AuthUser | null;
   /** Skapar kontot. Returnerar true om en kod har skickats och måste anges. */
-  signUp: (c: Contact, password: string, name: string) => Promise<boolean>;
-  signIn: (c: Contact, password: string) => Promise<void>;
+  signUp: (email: string, password: string, name: string) => Promise<boolean>;
+  signIn: (email: string, password: string) => Promise<void>;
   /** Bekräftar ett nytt konto (loggar in) eller en återställning (sparas tills nytt lösenord är valt). */
-  verifyCode: (c: Contact, code: string, purpose: CodePurpose) => Promise<void>;
-  resendCode: (c: Contact, purpose: CodePurpose) => Promise<void>;
-  requestPasswordReset: (c: Contact) => Promise<void>;
+  verifyCode: (email: string, code: string, purpose: CodePurpose) => Promise<void>;
+  resendCode: (email: string, purpose: CodePurpose) => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<void>;
   /** Väljer nytt lösenord efter "Glömt lösenord" och loggar in. */
   finishPasswordReset: (password: string) => Promise<void>;
   hasPendingReset: boolean;
@@ -126,21 +126,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ready,
       user: session?.user ?? null,
       hasPendingReset: pendingReset !== null,
-      async signUp(c, password, name) {
-        const s = await authBackend.signUp(c, password, name);
+      async signUp(email, password, name) {
+        const s = await authBackend.signUp(email, password, name);
         if (s) await setSession(s);
         return s === null;
       },
-      async signIn(c, password) {
-        await setSession(await authBackend.signIn(c, password));
+      async signIn(email, password) {
+        await setSession(await authBackend.signIn(email, password));
       },
-      async verifyCode(c, code, purpose) {
-        const s = await authBackend.verify(c, code, purpose);
+      async verifyCode(email, code, purpose) {
+        const s = await authBackend.verify(email, code, purpose);
         if (purpose === 'recovery') setPendingReset(s);
         else await setSession(s);
       },
-      resendCode: (c, purpose) => authBackend.resend(c, purpose),
-      requestPasswordReset: (c) => authBackend.requestReset(c),
+      resendCode: (email, purpose) => authBackend.resend(email, purpose),
+      requestPasswordReset: (email) => authBackend.requestReset(email),
       async finishPasswordReset(password) {
         if (!pendingReset) throw new AuthError('Börja om från "Glömt lösenordet?".');
         await authBackend.setPassword(pendingReset, password);
