@@ -1,7 +1,9 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
+import { premiumScreenLayout } from '../components/premiumUi';
 import { AuthProvider, useAuth } from '../lib/auth';
+import { PremiumProvider } from '../lib/premium';
 import { StoreProvider } from '../lib/store';
 // Löpdelens GPS-motor måste laddas vid start (bakgrundsuppgiften definieras där).
 import '../lib/runTracker';
@@ -10,10 +12,12 @@ import { colors } from '../lib/theme';
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <StoreProvider>
-        <StatusBar style="light" />
-        <RootStack />
-      </StoreProvider>
+      <PremiumProvider>
+        <StoreProvider>
+          <StatusBar style="light" />
+          <RootStack />
+        </StoreProvider>
+      </PremiumProvider>
     </AuthProvider>
   );
 }
@@ -22,6 +26,9 @@ export default function RootLayout() {
  * Utloggad: bara inloggningsskärmarna (src/app/(auth)) går att nå.
  * Inloggad: resten av appen. Nya skärmar måste läggas till i det inloggade blocket nedan,
  * annars kan de nås utan inloggning.
+ *
+ * Premium: skärmar under utmaningar/, kost/ och recovery/ (se PREMIUM_AREAS i src/data/premium.ts) låses
+ * automatiskt av premiumScreenLayout och visar Premium-sidan för den som inte har Premium.
  */
 function RootStack() {
   const { ready, user } = useAuth();
@@ -30,6 +37,7 @@ function RootStack() {
 
   return (
     <Stack
+      screenLayout={premiumScreenLayout}
       screenOptions={{
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.text,
@@ -64,6 +72,7 @@ function RootStack() {
         <Stack.Screen name="profil/hitta" options={{ title: 'Hitta personer' }} />
         <Stack.Screen name="profil/folj" options={{ title: 'Följer' }} />
         <Stack.Screen name="profil/[id]" options={{ title: 'Profil' }} />
+        <Stack.Screen name="premium" options={{ title: 'Premium' }} />
       </Stack.Protected>
     </Stack>
   );
