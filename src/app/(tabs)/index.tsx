@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { KostHomeTile } from '../../components/dietUi';
 import { RecoveryHomeTile } from '../../components/recoveryUi';
 import { BigNumber, Button, Card, H1, Muted } from '../../components/ui';
 import { Challenge, challenges } from '../../data/challenges';
@@ -70,10 +71,12 @@ export default function Home() {
 
       <ChallengeTile />
 
+      <KostHomeTile />
+
       <RecoveryHomeTile />
 
       {sessions.length === 0 && (
-        <Muted>Tips: styrka, löpning, utmaningar och recovery har egna flikar längst ner.</Muted>
+        <Muted>Tips: styrka, löpning, utmaningar, kost och recovery har egna flikar längst ner.</Muted>
       )}
     </ScrollView>
   );

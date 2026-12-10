@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { ComponentProps } from 'react';
-import { ColorValue } from 'react-native';
+import { ColorValue, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fonts } from '../../lib/theme';
 
@@ -31,13 +31,19 @@ export default function TabLayout() {
         },
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: '#5f646e',
-        tabBarLabelStyle: { fontWeight: '600', lineHeight: 14 },
+        // Sju flikar: etiketten får vara lite bredare än fliken så att den inte kapas på smala telefoner.
+        tabBarLabel: ({ color, children }) => (
+          <Text numberOfLines={1} style={{ color, width: 52, minWidth: 52, textAlign: 'center', fontSize: 10, lineHeight: 14, fontWeight: '600' }}>
+            {children}
+          </Text>
+        ),
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Hem', headerShown: false, tabBarIcon: icon('home-outline', 'home') }} />
       <Tabs.Screen name="styrka" options={{ title: 'Styrka', tabBarIcon: icon('barbell-outline', 'barbell') }} />
       <Tabs.Screen name="lopning" options={{ title: 'Löpning', tabBarIcon: icon('walk-outline', 'walk') }} />
       <Tabs.Screen name="utmaningar" options={{ title: 'Utmaning', tabBarIcon: icon('flag-outline', 'flag') }} />
+      <Tabs.Screen name="kost" options={{ title: 'Kost', tabBarIcon: icon('nutrition-outline', 'nutrition') }} />
       <Tabs.Screen name="recovery" options={{ title: 'Recovery', tabBarIcon: icon('bandage-outline', 'bandage') }} />
       <Tabs.Screen name="framsteg" options={{ title: 'Framsteg', tabBarIcon: icon('stats-chart-outline', 'stats-chart') }} />
     </Tabs>
