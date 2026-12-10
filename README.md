@@ -60,6 +60,10 @@ Vad som ingår i Premium styrs på ett ställe, `src/data/premium.ts`. Se avsnit
 
 Träningsdata sparas lokalt i telefonen. Forumet delas mellan användare när det är kopplat till Supabase (se nedan), annars sparas det också bara i telefonen.
 
+## Publicera i App Store och Google Play
+
+Allt som behövs för att publicera appen, i ordning, står i [docs/publicering.md](docs/publicering.md). Villkor, integritetspolicy och hälsotexter finns i `src/data/legal.ts`.
+
 ## Köra appen i mobilen
 
 1. Installera [Node.js](https://nodejs.org) (LTS) på datorn.
@@ -129,6 +133,8 @@ Profilen hör till ditt konto. Loggar du in i en ny telefon följer profilen med
 - `src/data/premium.ts` – vad som är gratis och vad som kräver Premium
 - `src/lib/premium.tsx`, `src/components/premiumUi.tsx` – Premium-status, Premium-sidan och låset
 - `supabase/premium.sql` – prenumerationerna
+- `supabase/moderation.sql` – anmälan av foruminlägg och att bara inloggade får skriva
+- `src/data/legal.ts` – villkor, integritetspolicy och hälsa och säkerhet
 
 ## Inloggning med mejl
 

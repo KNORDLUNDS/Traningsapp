@@ -1,6 +1,9 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { openLegal } from '../../components/LegalLinks';
+import { MIN_AGE } from '../../data/legal';
 import {
   AuthScreen,
   EmailInput,
@@ -14,13 +17,14 @@ import { useAuth } from '../../lib/auth';
 import { PASSWORD_MIN, normalizeEmail, passwordProblem } from '../../lib/authApi';
 import { colors } from '../../lib/theme';
 
-type Errors = { name?: string; email?: string; password?: string };
+type Errors = { name?: string; email?: string; password?: string; consent?: string };
 
 export default function Registrera() {
   const { signUp } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -33,6 +37,7 @@ export default function Registrera() {
     if (!c) next.email = 'Skriv en giltig mejladress.';
     const pw = passwordProblem(password);
     if (pw) next.password = pw;
+    if (!consent) next.consent = 'Du behöver godkänna villkoren för att skapa ett konto.';
     setErrors(next);
     if (!c || Object.keys(next).length > 0) return;
 
@@ -74,6 +79,26 @@ export default function Registrera() {
           <Text style={{ color: colors.muted, fontSize: 13 }}>Minst {PASSWORD_MIN} tecken, med både bokstäver och siffror.</Text>
         )}
       </View>
+      <Pressable
+        onPress={() => setConsent((c) => !c)}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: consent }}
+        style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}
+      >
+        <Ionicons name={consent ? 'checkbox' : 'square-outline'} size={24} color={consent ? colors.accent : colors.muted} />
+        <Text style={{ flex: 1, color: colors.text, fontSize: 14, lineHeight: 20 }}>
+          Jag har fyllt {MIN_AGE} år och godkänner{' '}
+          <Text style={{ color: colors.accent, fontWeight: '600' }} onPress={() => openLegal('villkor')}>
+            användarvillkoren
+          </Text>
+          . Jag samtycker till att mina uppgifter om träning och hälsa behandlas enligt{' '}
+          <Text style={{ color: colors.accent, fontWeight: '600' }} onPress={() => openLegal('integritet')}>
+            integritetspolicyn
+          </Text>
+          .
+        </Text>
+      </Pressable>
+      {errors.consent && <Text style={{ color: colors.danger, fontSize: 13 }}>{errors.consent}</Text>}
       <ErrorBox message={error} />
       <PrimaryButton title="Skapa konto" onPress={submit} busy={busy} />
       <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 17, textAlign: 'center' }}>

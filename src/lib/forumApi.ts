@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ForumPost, ForumStats, SharedWorkout, ThreadSummary } from './forumTypes';
-import { rest, supabaseOnline } from './supabase';
+import { currentUser, rest, supabaseOnline } from './supabase';
 
 /**
  * Forumets datalager.
@@ -51,6 +51,7 @@ type Row = {
   id: string;
   forum_id: string;
   parent_id: string | null;
+  user_id?: string | null;
   author: string;
   title: string | null;
   body: string;
@@ -62,6 +63,7 @@ const fromRow = (r: Row): ForumPost => ({
   id: r.id,
   forumId: r.forum_id,
   parentId: r.parent_id,
+  userId: r.user_id ?? null,
   author: r.author,
   title: r.title,
   body: r.body,
@@ -105,7 +107,12 @@ const remote = {
     });
     return fromRow(rows[0]);
   },
+  async report(post: ForumPost, reason: ReportReason): Promise<void> {
+    await rest(REPORTS, { method: 'POST', body: JSON.stringify({ post_id: post.id, reason }) });
+  },
 };
+
+const REPORTS = 'forum_reports';
 
 // ---------- Lokalt (bara den här telefonen) ----------
 
@@ -141,8 +148,13 @@ const local = {
       replies: all.filter((p) => p.parentId === id).sort((a, b) => a.createdAt.localeCompare(b.createdAt)),
     };
   },
+  async report(post: ForumPost, reason: ReportReason): Promise<void> {
+    // Lokalt finns ingen moderator. Anmälda inlägg döljs direkt i den här telefonen.
+    await hidePost(post.id);
+    void reason;
+  },
   async create(p: Omit<ForumPost, 'id' | 'createdAt'>): Promise<ForumPost> {
-    const post: ForumPost = { ...p, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, createdAt: new Date().toISOString() };
+    const post: ForumPost = { ...p, userId: currentUser()?.id ?? null, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, createdAt: new Date().toISOString() };
     const next = [...(await loadLocal()), post];
     localCache = next;
     await AsyncStorage.setItem(KEY_LOCAL, JSON.stringify(next));
@@ -155,8 +167,15 @@ const backend = forumOnline ? remote : local;
 // ---------- Publikt API ----------
 
 export const getForumStats = () => backend.stats();
-export const getThreads = (forumId: string) => backend.threads(forumId);
-export const getThread = (id: string) => backend.thread(id);
+export async function getThreads(forumId: string): Promise<ThreadSummary[]> {
+  const [threads, visible] = await Promise.all([backend.threads(forumId), loadVisibilityFilter()]);
+  return threads.filter(visible);
+}
+
+export async function getThread(id: string): Promise<{ thread: ForumPost | null; replies: ForumPost[] }> {
+  const [{ thread, replies }, visible] = await Promise.all([backend.thread(id), loadVisibilityFilter()]);
+  return { thread: thread && visible(thread) ? thread : null, replies: replies.filter(visible) };
+}
 
 export function createThread(input: {
   forumId: string;
@@ -184,6 +203,71 @@ export function createReply(input: { thread: ForumPost; author: string; body: st
     body: clean(input.body, LIMITS.body),
     workout: input.workout,
   });
+}
+
+// ---------- Anmäla och blockera ----------
+//
+// App Store och Google Play kräver att forum med innehåll från användare har ett sätt att anmäla
+// olämpliga inlägg och blockera personer. Anmälningar hamnar i tabellen forum_reports
+// (supabase/moderation.sql) och granskas av er i Supabase. Blockerade personer och anmälda inlägg
+// döljs direkt i den egna telefonen.
+
+export type ReportReason = 'spam' | 'krankande' | 'olampligt' | 'farligt_rad' | 'annat';
+
+export const REPORT_REASONS: { id: ReportReason; label: string }[] = [
+  { id: 'krankande', label: 'Kränkande eller hat' },
+  { id: 'olampligt', label: 'Sexuellt eller olämpligt' },
+  { id: 'farligt_rad', label: 'Farliga råd om hälsa eller träning' },
+  { id: 'spam', label: 'Spam eller reklam' },
+  { id: 'annat', label: 'Något annat' },
+];
+
+const KEY_BLOCKED = 'traningsapp/forum-blocked/v1';
+const KEY_HIDDEN = 'traningsapp/forum-hidden/v1';
+
+/** Vem som skrev inlägget: kontot om det finns, annars namnet. */
+export const authorKey = (p: ForumPost) => (p.userId ? `user:${p.userId}` : `name:${p.author}`);
+
+async function loadSet(key: string): Promise<Set<string>> {
+  try {
+    return new Set(JSON.parse((await AsyncStorage.getItem(key)) ?? '[]') as string[]);
+  } catch {
+    return new Set();
+  }
+}
+
+async function addToSet(key: string, value: string): Promise<void> {
+  const set = await loadSet(key);
+  set.add(value);
+  await AsyncStorage.setItem(key, JSON.stringify([...set]));
+}
+
+async function hidePost(id: string) {
+  await addToSet(KEY_HIDDEN, id);
+}
+
+/** Anmäl ett inlägg. Det döljs också direkt för dig. */
+export async function reportPost(post: ForumPost, reason: ReportReason): Promise<void> {
+  await backend.report(post, reason);
+  await hidePost(post.id);
+}
+
+/** Blockera den som skrev inlägget. Du ser inte längre deras trådar eller svar. */
+export async function blockAuthor(post: ForumPost): Promise<void> {
+  await addToSet(KEY_BLOCKED, authorKey(post));
+}
+
+/** Filter som tar bort inlägg från blockerade personer och inlägg du anmält. */
+export async function loadVisibilityFilter(): Promise<(p: ForumPost) => boolean> {
+  const [blocked, hidden] = await Promise.all([loadSet(KEY_BLOCKED), loadSet(KEY_HIDDEN)]);
+  return (p) => !hidden.has(p.id) && !blocked.has(authorKey(p));
+}
+
+/** Är inlägget mitt eget? Då visas inte Anmäl/Blockera. */
+export function isOwnPost(p: ForumPost, myName: string): boolean {
+  const me = currentUser();
+  if (p.userId && me) return p.userId === me.id;
+  return p.author === myName;
 }
 
 // ---------- Ditt namn i forumet ----------

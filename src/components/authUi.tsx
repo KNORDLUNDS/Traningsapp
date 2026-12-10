@@ -15,6 +15,7 @@ import { useAuth } from '../lib/auth';
 import { authTestMode } from '../lib/authApi';
 import { colors } from '../lib/theme';
 import { Button, Card } from './ui';
+import { LegalLinks } from './LegalLinks';
 
 /** Gemensam ram för inloggningsskärmarna: logga, rubrik och tangentbordshantering. */
 export function AuthScreen({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
@@ -256,6 +257,7 @@ export function AccountCard() {
           </Text>
         )}
         <ErrorBox message={error} />
+        <LegalLinks health />
       </View>
     </Card>
   );

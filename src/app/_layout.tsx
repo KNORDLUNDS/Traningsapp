@@ -104,6 +104,9 @@ function RootStack() {
         <Stack.Screen name="premium" options={{ title: 'Premium' }} />
       </Stack.Protected>
 
+      {/* Villkor och integritetspolicy går att läsa både in- och utloggad. */}
+      <Stack.Screen name="juridik/[doc]" options={{ title: 'Villkor' }} />
+
       {/* Efter det inloggade blocket, så att en vanlig inloggning hamnar på startsidan och inte här. */}
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="mal" options={{ headerShown: false, title: 'Mina mål', gestureEnabled: !goals.needsGoals }} />

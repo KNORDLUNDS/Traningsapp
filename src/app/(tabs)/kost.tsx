@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FastTile, kostColor, kostSoft, MacroBars, MealCard, Segment, useDietDay } from '../../components/dietUi';
+import { HealthNotice } from '../../components/HealthNotice';
 import { BigNumber, Card, Muted } from '../../components/ui';
 import { DietGoal, diets, getDiet } from '../../data/diets';
 import { setDayType, toggleMeal, useDietStore } from '../../lib/dietStore';
@@ -24,6 +25,8 @@ export default function Kost() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Muted>Kostscheman med riktig mat, anpassade efter din kropp och om det är träningsdag eller vilodag.</Muted>
+
+      <HealthNotice topic="kost" />
 
       {active ? <Today planId={active.id} /> : null}
 

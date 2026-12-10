@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { LIMITS, loadForumName, saveForumName } from '../lib/forumApi';
+import { LIMITS, REPORT_REASONS, ReportReason, loadForumName, saveForumName } from '../lib/forumApi';
 import { Forum, ForumPost, SharedWorkout } from '../lib/forumTypes';
 import { run as runColors } from '../lib/runTheme';
 import { colors, formatDate } from '../lib/theme';
@@ -70,7 +70,20 @@ export function WorkoutCard({ workout, onRemove }: { workout: SharedWorkout; onR
 }
 
 /** Ett inlägg (tråd eller svar) med avsändare, text och eventuellt pass. */
-export function PostView({ post, first }: { post: ForumPost; first?: boolean }) {
+export function PostView({
+  post,
+  first,
+  onReport,
+  onBlock,
+}: {
+  post: ForumPost;
+  first?: boolean;
+  /** Visas inte på egna inlägg. */
+  onReport?: (reason: ReportReason) => void;
+  onBlock?: () => void;
+}) {
+  const [menu, setMenu] = useState<'closed' | 'open' | 'report' | 'block'>('closed');
+  const canModerate = Boolean(onReport || onBlock);
   return (
     <View style={[styles.post, first && styles.postFirst]}>
       <View style={styles.postHead}>
@@ -79,7 +92,42 @@ export function PostView({ post, first }: { post: ForumPost; first?: boolean }) 
           <Text style={styles.author}>{post.author}</Text>
           <Text style={styles.statLabel}>{timeAgo(post.createdAt)}</Text>
         </View>
+        {canModerate && (
+          <Pressable
+            onPress={() => setMenu(menu === 'closed' ? 'open' : 'closed')}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel="Anmäl eller blockera"
+          >
+            <Text style={styles.more}>•••</Text>
+          </Pressable>
+        )}
       </View>
+      {menu === 'open' && (
+        <View style={styles.menu}>
+          {onReport && <Chip label="Anmäl inlägget" onPress={() => setMenu('report')} />}
+          {onBlock && <Chip label={`Blockera ${post.author}`} onPress={() => setMenu('block')} />}
+        </View>
+      )}
+      {menu === 'report' && onReport && (
+        <View style={{ gap: 8 }}>
+          <Text style={styles.statLabel}>Varför anmäler du inlägget? Det döljs för dig direkt och granskas av oss.</Text>
+          <View style={styles.menu}>
+            {REPORT_REASONS.map((r) => (
+              <Chip key={r.id} label={r.label} onPress={() => onReport(r.id)} />
+            ))}
+          </View>
+        </View>
+      )}
+      {menu === 'block' && onBlock && (
+        <View style={{ gap: 8 }}>
+          <Text style={styles.statLabel}>Du slutar se trådar och svar från {post.author}. Hen får inte veta det.</Text>
+          <View style={styles.menu}>
+            <Chip label="Blockera" active onPress={onBlock} />
+            <Chip label="Avbryt" onPress={() => setMenu('closed')} />
+          </View>
+        </View>
+      )}
       {post.title && <Text style={styles.title}>{post.title}</Text>}
       {post.body.length > 0 && <Text style={styles.body}>{post.body}</Text>}
       {post.workout && <WorkoutCard workout={post.workout} />}
@@ -184,6 +232,8 @@ const styles = StyleSheet.create({
   postFirst: { borderColor: colors.accent + '66' },
   postHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   author: { color: colors.text, fontWeight: '600', fontSize: 15 },
+  more: { color: colors.muted, fontSize: 16, fontWeight: '700', paddingHorizontal: 4 },
+  menu: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   title: { color: colors.text, fontSize: 20, fontWeight: '700' },
   body: { color: colors.text, fontSize: 15, lineHeight: 22 },
   chip: { backgroundColor: colors.cardAlt, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20 },

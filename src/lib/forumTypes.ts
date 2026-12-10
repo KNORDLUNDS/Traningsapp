@@ -25,6 +25,8 @@ export type ForumPost = {
   id: string;
   forumId: string;
   parentId: string | null;
+  /** Kontot som skrev inlägget (saknas för inlägg från innan moderation.sql kördes och i lokalt läge). */
+  userId?: string | null;
   author: string;
   title: string | null;
   body: string;

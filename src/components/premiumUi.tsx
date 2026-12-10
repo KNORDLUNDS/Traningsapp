@@ -3,6 +3,7 @@ import { ReactElement, ReactNode, useState } from 'react';
 import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { FREE_FEATURES, PREMIUM_AREAS, PREMIUM_PRICE_LABEL, PREMIUM_PRICE_SEK, PremiumArea, premiumAreaForRoute } from '../data/premium';
 import { billingTestMode, usePremium } from '../lib/premium';
+import { LegalLinks } from './LegalLinks';
 import { colors, formatDate } from '../lib/theme';
 import { Button, Card } from './ui';
 
@@ -106,8 +107,12 @@ export function Paywall({ area }: { area: PremiumArea | null }) {
       <Button title={`Starta Premium · ${PREMIUM_PRICE_LABEL}`} onPress={() => run(premium.subscribe)} disabled={busy} />
       {error && <Text style={styles.error}>{error}</Text>}
       <Text style={styles.small}>
-        Förnyas automatiskt varje månad. Avsluta när du vill, du behåller Premium perioden ut.
+        {PREMIUM_PRICE_LABEL}, förnyas automatiskt varje månad tills du säger upp den. Betalningen dras från ditt Apple-
+        eller Google-konto. Säg upp senast 24 timmar innan perioden tar slut i kontots prenumerationsinställningar, du
+        behåller Premium perioden ut.
       </Text>
+      <Button title="Återställ köp" variant="secondary" onPress={() => run(premium.refresh)} disabled={busy} />
+      <LegalLinks />
       {area && <Button title="Inte nu" variant="secondary" onPress={() => goBack()} disabled={busy} />}
     </ScrollView>
   );
@@ -158,6 +163,7 @@ function ActivePremium() {
       ) : (
         <Button title="Hantera prenumeration" variant="secondary" onPress={openStoreSubscriptions} />
       )}
+      <LegalLinks />
     </ScrollView>
   );
 }

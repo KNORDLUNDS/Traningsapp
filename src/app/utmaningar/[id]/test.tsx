@@ -3,6 +3,7 @@ import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-rout
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, Vibration, View } from 'react-native';
 import { GradeBadge, gold, gradeColor } from '../../../components/challengeUi';
+import { HealthNotice } from '../../../components/HealthNotice';
 import { Button, Card, H1, H2, Muted } from '../../../components/ui';
 import { Challenge, getChallenge, TestEvent } from '../../../data/challenges';
 import {
@@ -74,6 +75,7 @@ export default function ChallengeTest() {
             Appen guidar dig genom alla {c.events.length} moment i rätt ordning, med tidtagning och vila emellan. Du kan
             också fylla i resultat direkt om du redan har gjort testet.
           </Muted>
+          <HealthNotice topic="utmaning" />
           {c.events.map((e, i) => (
             <Card key={e.id}>
               <Text style={styles.evTitle}>

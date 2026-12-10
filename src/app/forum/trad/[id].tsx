@@ -5,7 +5,7 @@ import { Field, LIMITS, PostView, useForumName } from '../../../components/forum
 import { WorkoutPicker } from '../../../components/WorkoutPicker';
 import { Button, Muted } from '../../../components/ui';
 import { getForum } from '../../../data/forums';
-import { createReply, getThread } from '../../../lib/forumApi';
+import { ReportReason, blockAuthor, createReply, getThread, isOwnPost, reportPost } from '../../../lib/forumApi';
 import { ForumPost, SharedWorkout } from '../../../lib/forumTypes';
 import { colors } from '../../../lib/theme';
 
@@ -17,6 +17,7 @@ export default function Trad() {
   const [workout, setWorkout] = useState<SharedWorkout | null>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const me = useForumName();
   const scroll = useRef<ScrollViewInstance>(null);
 
@@ -48,12 +49,34 @@ export default function Trad() {
   if (!data.thread) {
     return (
       <View style={styles.container}>
-        <Muted>Tråden finns inte längre.</Muted>
+        {notice && <Text style={styles.notice}>{notice}</Text>}
+        <Muted>Tråden finns inte längre eller är dold för dig.</Muted>
       </View>
     );
   }
 
   const thread = data.thread;
+
+  /** Anmäl/Blockera på andras inlägg. Inlägget eller personen döljs direkt. */
+  const moderation = (post: ForumPost) =>
+    isOwnPost(post, me.name)
+      ? {}
+      : {
+          onReport: async (reason: ReportReason) => {
+            try {
+              await reportPost(post, reason);
+              setNotice('Tack! Inlägget är anmält och dolt för dig.');
+            } catch {
+              setNotice('Anmälan kunde inte skickas. Försök igen.');
+            }
+            await load();
+          },
+          onBlock: async () => {
+            await blockAuthor(post);
+            setNotice(`Du har blockerat ${post.author}.`);
+            await load();
+          },
+        };
   const forum = getForum(thread.forumId);
   const canSend = (body.trim().length > 0 || workout !== null) && me.name.trim().length > 0 && !sending;
 
@@ -85,13 +108,14 @@ export default function Trad() {
             </Text>
           </Pressable>
         )}
-        <PostView post={thread} first />
+        {notice && <Text style={styles.notice}>{notice}</Text>}
+        <PostView post={thread} first {...moderation(thread)} />
 
         <Text style={styles.count}>
           {data.replies.length === 0 ? 'Inga svar än' : `${data.replies.length} ${data.replies.length === 1 ? 'svar' : 'svar'}`}
         </Text>
         {data.replies.map((r) => (
-          <PostView key={r.id} post={r} />
+          <PostView key={r.id} post={r} {...moderation(r)} />
         ))}
 
         <View style={styles.composer}>
@@ -114,6 +138,7 @@ const styles = StyleSheet.create({
   crumb: { color: colors.accent, fontSize: 14, fontWeight: '600' },
   count: { color: colors.muted, fontSize: 13, fontWeight: '600', marginTop: 6 },
   error: { color: colors.danger },
+  notice: { color: colors.text, backgroundColor: colors.cardAlt, borderRadius: 12, padding: 12, overflow: 'hidden' },
   composer: {
     backgroundColor: colors.card,
     borderRadius: 14,

@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AdventCalendar } from '../../../components/AdventCalendar';
 import { AttemptRow, EventTable, GradeBadge, gold } from '../../../components/challengeUi';
+import { HealthNotice } from '../../../components/HealthNotice';
 import { Button, Card, H1, H2, Muted } from '../../../components/ui';
 import { Challenge, getChallenge, ProgramWorkout } from '../../../data/challenges';
 import {
@@ -49,6 +50,8 @@ export default function ChallengeScreen() {
           </View>
         )}
       </View>
+
+      <HealthNotice topic="utmaning" />
 
       {c.warning && (
         <Card style={styles.warning}>

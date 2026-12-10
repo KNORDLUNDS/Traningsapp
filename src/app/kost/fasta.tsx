@@ -3,6 +3,7 @@ import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { kostColor, kostSoft, Segment } from '../../components/dietUi';
+import { HealthNotice } from '../../components/HealthNotice';
 import { Button, Card, H2, Muted } from '../../components/ui';
 import { FastLevel, fastProtocols, fastStages, getFastProtocol, levelColors, stageAt } from '../../data/fasting';
 import {
@@ -27,6 +28,7 @@ export default function Fasta() {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Stack.Screen options={{ title: 'Fasta' }} />
+      <HealthNotice topic="fasta" />
       {active ? <Running fast={active} /> : <Picker />}
 
       <Text style={styles.section}>Vad händer i kroppen?</Text>
@@ -47,8 +49,7 @@ export default function Fasta() {
       <View style={styles.notice}>
         <Ionicons name="medkit-outline" size={20} color={kostColor} />
         <Text style={styles.noticeText}>
-          Fasta inte om du är gravid eller ammar, är under 18, har diabetes, tar mediciner som påverkar blodsockret
-          eller har eller har haft en ätstörning. Drick vatten, kaffe eller te utan socker under fastan.
+          Drick vatten, kaffe eller te utan socker under fastan.
         </Text>
       </View>
     </ScrollView>
