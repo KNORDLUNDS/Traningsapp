@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { kostColor, kostSoft, MacroBars, MealCard, Segment, useDietDay } from '../../components/dietUi';
+import { FastTile, kostColor, kostSoft, MacroBars, MealCard, Segment, useDietDay } from '../../components/dietUi';
 import { BigNumber, Card, Muted } from '../../components/ui';
 import { DietGoal, diets, getDiet } from '../../data/diets';
 import { setDayType, toggleMeal, useDietStore } from '../../lib/dietStore';
@@ -28,6 +28,8 @@ export default function Kost() {
       {active ? <Today planId={active.id} /> : null}
 
       <ProfileCard />
+
+      <FastTile />
 
       {GOALS.map((g) => (
         <View key={g} style={{ gap: 10 }}>

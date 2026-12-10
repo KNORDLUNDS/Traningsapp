@@ -2,7 +2,9 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { DietPlan, getDiet } from '../data/diets';
+import { getFastProtocol } from '../data/fasting';
 import { useDietStore } from '../lib/dietStore';
+import { fastHours, formatHms, formatHours, useFastStore, useNow } from '../lib/fastStore';
 import {
   dateKey,
   DayType,
@@ -187,7 +189,53 @@ export function KostHomeTile() {
   );
 }
 
+/** Fasta: visar timern när en fasta pågår, annars en länk. `compact` för startsidan (bara när den pågår). */
+export function FastTile({ compact }: { compact?: boolean }) {
+  const { active } = useFastStore();
+  if (!active) {
+    if (compact) return null;
+    return (
+      <Pressable style={({ pressed }) => [styles.fastTile, pressed && { opacity: 0.85 }]} onPress={() => router.push('/kost/fasta')}>
+        <Ionicons name="timer-outline" size={26} color={kostColor} />
+        <View style={{ flex: 1 }}>
+          <Text style={styles.fastTitle}>Fasta</Text>
+          <Muted>Fastetimer från 12 timmar till 3 dygn</Muted>
+        </View>
+        <Ionicons name="chevron-forward" size={22} color={kostColor} />
+      </Pressable>
+    );
+  }
+  return <RunningFastTile />;
+}
+
+function RunningFastTile() {
+  const { active } = useFastStore();
+  const now = useNow();
+  if (!active) return null;
+  const h = fastHours(active, now);
+  const done = h >= active.targetHours;
+  const pct = Math.min(1, h / active.targetHours);
+  const name = getFastProtocol(active.protocolId)?.name ?? `${active.targetHours} h`;
+  return (
+    <Pressable style={({ pressed }) => [styles.tile, pressed && { opacity: 0.85 }]} onPress={() => router.push('/kost/fasta')}>
+      <View style={{ flex: 1 }}>
+        <Muted>Fasta pågår · {name}</Muted>
+        <Text style={[styles.fastClock, done && { color: kostColor }]}>{formatHms(h)}</Text>
+        <View style={[styles.track, { marginTop: 8 }]}>
+          <View style={[styles.fill, { width: `${pct * 100}%`, backgroundColor: kostColor }]} />
+        </View>
+        <Text style={styles.tileSub}>
+          {done ? 'Målet nått!' : `${formatHours(active.targetHours - h)} kvar av ${active.targetHours} h`}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  fastTile: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.card, borderRadius: 20, padding: 16 },
+  fastTitle: { color: colors.text, fontSize: 22, lineHeight: 26, fontFamily: fonts.display },
+  fastClock: { color: colors.text, fontSize: 40, lineHeight: 44, fontFamily: fonts.displayHeavy, fontVariant: ['tabular-nums'] },
   macroHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
   macroLabel: { color: colors.text, fontSize: 14, fontWeight: '600' },
   macroValue: { color: colors.muted, fontSize: 14, fontVariant: ['tabular-nums'] },

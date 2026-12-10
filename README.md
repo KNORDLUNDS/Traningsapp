@@ -37,6 +37,7 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 
 - **Sju kostscheman:** Bygga muskler, Växtbaserad styrka, Gå ner i fett, Periodisk fasta 16:8, Balans, Uthållighet och Bränsle för hård utbildning (för Be a Navy SEAL och Ultraveckan).
 - **Roliga dieter att testa:** Carnivore, Keto, Medelhavskost, Stenålderskost (paleo) och Krigardieten, var och en med en ärlig ruta om vad forskningen säger.
+- **Fasta:** fastetimer med tio längder, från 12:12 och 16:8 till OMAD, 24, 36, 48 och 72 timmar. Visar tid kvar, vad som händer i kroppen just nu och vad som kommer härnäst, varningar för långa fastor och historik över dina fastor. Startsidan visar timern när en fasta pågår.
 - **Ditt energibehov:** fyll i kön, ålder, längd, vikt och aktivitetsnivå. Appen räknar ut underhållsbehovet (Mifflin–St Jeor) och anpassar alla scheman.
 - **Träningsdag och vilodag:** mer energi och mat runt passet på träningsdagar, lite mindre på vilodagar.
 - **Riktig mat i gram och dl:** två menyer per schema (dag A och dag B) som växlar. Portionerna skalas så att dagen hamnar på ditt mål i kcal och protein.

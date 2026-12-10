@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { KostHomeTile } from '../../components/dietUi';
+import { FastTile, KostHomeTile } from '../../components/dietUi';
 import { RecoveryHomeTile } from '../../components/recoveryUi';
 import { BigNumber, Button, Card, H1, Muted } from '../../components/ui';
 import { Challenge, challenges } from '../../data/challenges';
@@ -70,6 +70,8 @@ export default function Home() {
       </View>
 
       <ChallengeTile />
+
+      <FastTile compact />
 
       <KostHomeTile />
 
