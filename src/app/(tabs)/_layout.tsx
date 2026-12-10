@@ -38,6 +38,7 @@ export default function TabLayout() {
       <Tabs.Screen name="styrka" options={{ title: 'Styrka', tabBarIcon: icon('barbell-outline', 'barbell') }} />
       <Tabs.Screen name="lopning" options={{ title: 'Löpning', tabBarIcon: icon('walk-outline', 'walk') }} />
       <Tabs.Screen name="utmaningar" options={{ title: 'Utmaning', tabBarIcon: icon('flag-outline', 'flag') }} />
+      <Tabs.Screen name="recovery" options={{ title: 'Recovery', tabBarIcon: icon('bandage-outline', 'bandage') }} />
       <Tabs.Screen name="framsteg" options={{ title: 'Framsteg', tabBarIcon: icon('stats-chart-outline', 'stats-chart') }} />
     </Tabs>
   );
