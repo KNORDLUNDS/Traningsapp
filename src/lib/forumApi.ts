@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ForumPost, ForumStats, SharedWorkout, ThreadSummary } from './forumTypes';
+import { rest, supabaseOnline } from './supabase';
 
 /**
  * Forumets datalager.
@@ -9,11 +10,9 @@ import { ForumPost, ForumStats, SharedWorkout, ThreadSummary } from './forumType
  * Utan dem sparas forumet bara i den här telefonen, så att det går att prova.
  */
 
-const SUPABASE_URL = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').replace(/\/$/, '');
-const SUPABASE_KEY = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
 const TABLE = 'forum_posts';
 
-export const forumOnline = Boolean(SUPABASE_URL && SUPABASE_KEY);
+export const forumOnline = supabaseOnline;
 
 export const LIMITS = { title: 120, body: 4000, author: 40 };
 
@@ -69,15 +68,6 @@ const fromRow = (r: Row): ForumPost => ({
   workout: r.workout,
   createdAt: r.created_at,
 });
-
-async function rest<T>(path: string, init?: RequestInit): Promise<T> {
-  const headers: Record<string, string> = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
-  // Äldre "anon"-nycklar är JWT och ska även skickas som Bearer. Nya publishable-nycklar ska inte det.
-  if (SUPABASE_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE_KEY}`;
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...init, headers: { ...headers, ...(init?.headers as object) } });
-  if (!res.ok) throw new Error(`Forumet svarade ${res.status}`);
-  return (await res.json()) as T;
-}
 
 const remote = {
   async stats(): Promise<ForumStats> {
