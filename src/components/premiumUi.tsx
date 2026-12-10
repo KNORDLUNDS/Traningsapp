@@ -29,8 +29,14 @@ export function PremiumGate({ area, children }: { area?: PremiumArea | null; chi
  * Lägg på en navigator (Stack eller Tabs) som `screenLayout={premiumScreenLayout}` så låses
  * alla skärmar vars namn börjar med ett Premium-område (t.ex. "kost/...", "utmaningar/...").
  */
-export function premiumScreenLayout({ children, route }: { children: ReactElement; route: { name: string } }) {
-  const area = premiumAreaForRoute(route.name);
+export function premiumScreenLayout({
+  children,
+  route,
+}: {
+  children: ReactElement;
+  route: { name: string; params?: object };
+}) {
+  const area = premiumAreaForRoute(route.name, route.params);
   if (!area) return children;
   return <PremiumGate area={area}>{children}</PremiumGate>;
 }
@@ -65,7 +71,7 @@ export function Paywall({ area }: { area: PremiumArea | null }) {
         <Text style={styles.lead}>
           {area
             ? `${area.description} Med Premium får du tillgång till allt i appen.`
-            : 'Utmaningar, kost och recovery ingår i Premium. Löpning och styrketräning är alltid gratis.'}
+            : 'Utmaningar, kost och recovery ingår i Premium. Löpning, styrketräning och Julkalendern är alltid gratis.'}
         </Text>
         <View style={styles.priceRow}>
           <Text style={styles.price}>{PREMIUM_PRICE_SEK} kr</Text>

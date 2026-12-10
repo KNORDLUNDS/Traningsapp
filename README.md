@@ -20,7 +20,7 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 ### Gratis och Premium
 
 - **Gratis:** styrketräning, löpning, forum och Min träning.
-- **Premium, 99 kr/månad:** allt, inklusive **utmaningar** (Be a Navy SEAL, Ultraveckan, Julkalendern), **kost** (kostscheman och fasta) och **recovery** (rehabprogram).
+- **Premium, 99 kr/månad:** allt, inklusive **utmaningar** (Be a Navy SEAL, Ultraveckan), **kost** (kostscheman och fasta) och **recovery** (rehabprogram).
 
 Vad som ingår i Premium styrs på ett ställe, `src/data/premium.ts`. Se avsnittet *Premium* längre ner.
 
@@ -127,6 +127,7 @@ Skärmar under `utmaningar/`, `kost/` och `recovery/` låses automatiskt för de
 
 - **Premium-sidan** (`/premium`) visar pris, vad som ingår och vad som alltid är gratis. Den nås från startsidan och från *Min träning → Konto*.
 - **Flytta något mellan gratis och Premium:** ändra `PREMIUM_AREAS` i `src/data/premium.ts`.
+- **Julkalendern är gratis** som smakprov på utmaningarna (`freeIds` i `PREMIUM_AREAS`). Översikten över utmaningar är också öppen, så man ser vad som finns. Visa ett lås på de andra i listan med `isFreeInArea('utmaningar', id)`.
 - **Vem som har Premium** står i tabellen `subscriptions` i Supabase. Kör `supabase/premium.sql` i SQL Editor efter `profiles.sql`. Appen kan bara läsa sin egen rad, ingen kan ge sig själv Premium från appen.
 - **Ge någon Premium för hand** (t.ex. testare): se kommentaren längst ner i `supabase/premium.sql`.
 
