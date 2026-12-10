@@ -22,6 +22,7 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 - **Be a Navy SEAL:** träna mot antagningstestet PST (500 yards simning, armhävningar och situps på 2 min, pull-ups, 1,5 miles löpning) med de officiella kraven för **Godkänd** och **Elit**.
 - **Guidat test:** appen tar dig genom momenten i rätt ordning med tidtagning, repsräknare, 2-minutersnedräkning och vila emellan. Resultat kan också fyllas i direkt.
 - **8-veckorsprogram** med styrka, löpning och simning, test vecka 1, 4 och 8. Reps och måltempo räknas från ditt senaste test.
+- **Julkalendern:** 1 km den 1 december, 2 km den 2 december och så vidare till 24 km på julafton (300 km totalt). En lucka per dag, dagens GPS-rundor räknas in automatiskt (flera rundor samma dag läggs ihop), och luckor kan bockas av för hand vid löpband. Visar km klart, antal luckor och dagar i rad.
 - Nya utmaningar läggs till i `src/data/challenges.ts`.
 
 All data sparas lokalt i telefonen.

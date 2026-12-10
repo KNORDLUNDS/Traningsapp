@@ -3,16 +3,20 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { GradeBadge } from '../../components/challengeUi';
 import { Muted } from '../../components/ui';
 import { challenges } from '../../data/challenges';
+import { buildDoors, summarize } from '../../lib/advent';
 import { attemptsFor, gradeAttempt, useChallengeStore } from '../../lib/challengeStore';
+import { useRunStore } from '../../lib/runStore';
 import { colors, fonts } from '../../lib/theme';
 
 export default function Challenges() {
-  const { attempts } = useChallengeStore();
+  const { attempts, progress } = useChallengeStore();
+  const { runs } = useRunStore();
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Muted>Träna mot riktiga antagningskrav eller testa dig själv en extrem vecka.</Muted>
+      <Muted>Träna mot riktiga antagningskrav, testa dig själv en extrem vecka eller spring julkalendern.</Muted>
       {challenges.map((c) => {
         const latest = attemptsFor(attempts, c.id)[0];
+        const advent = c.advent ? summarize(c, buildDoors(c, runs, progress[c.id]?.done ?? {}, new Date()), new Date()) : null;
         return (
           <Pressable
             key={c.id}
@@ -24,6 +28,11 @@ export default function Challenges() {
               <Muted>{c.tagline}</Muted>
             </View>
             {latest && <GradeBadge grade={gradeAttempt(c, latest)} small />}
+            {advent && (advent.today || advent.doneCount > 0) && (
+              <Text style={styles.advent}>
+                {advent.doneCount}/{c.advent!.days}
+              </Text>
+            )}
           </Pressable>
         );
       })}
@@ -41,5 +50,6 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     padding: 18,
   },
+  advent: { color: colors.accent, fontSize: 26, fontFamily: fonts.displayHeavy },
   title: { color: colors.text, fontSize: 30, lineHeight: 32, fontFamily: fonts.displayHeavy, textTransform: 'uppercase', marginBottom: 4 },
 });

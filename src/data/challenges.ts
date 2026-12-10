@@ -57,6 +57,11 @@ export type Challenge = {
   programIntro: string;
   /** Säkerhetsvarning som visas överst, för extrema utmaningar. */
   warning?: string[];
+  /**
+   * Kalenderutmaning: en lucka per dag i december där dag N är N km löpning.
+   * Har ingen test och inget vanligt program, utan räknar dina GPS-rundor per dag.
+   */
+  advent?: { days: number; kmPerDay: number };
 };
 
 // ---------- Be a Navy SEAL ----------
@@ -435,7 +440,30 @@ export const ULTRA_WEEK: Challenge = {
   ],
 };
 
-export const challenges: Challenge[] = [NAVY_SEAL, ULTRA_WEEK];
+// ---------- Julkalendern ----------
+
+export const ADVENT: Challenge = {
+  id: 'julkalendern',
+  name: 'Julkalendern',
+  tagline: '1 km den 1 december, 2 km den 2 december … 24 km på julafton',
+  intro:
+    'En lucka om dagen fram till jul. Den 1 december springer du 1 km, den 2 december 2 km och så vidare, ända till 24 km på julafton. Sammanlagt 300 km på 24 dagar. Löprundor du spårar i appen räknas automatiskt, och sprang du utan GPS (t.ex. på löpband) kan du bocka av luckan själv.',
+  testName: 'Julkalendern',
+  events: [],
+  otherRequirements: [],
+  sources: [],
+  program: [],
+  periodLabel: 'Dag',
+  programIntro: '24 dagar i rad, en km mer för varje dag. Sammanlagt 300 km.',
+  warning: [
+    'De sista dagarna är långa: 20–24 km flera dagar i rad. Spring lugnt, det är distansen som räknas, inte farten.',
+    'Har du inte sprungit över 10 km tidigare, bygg upp dig innan december eller dela upp de långa dagarna i två rundor (båda räknas).',
+    'Avbryt vid smärta i leder, senor eller bröst. En missad lucka är bättre än en skada.',
+  ],
+  advent: { days: 24, kmPerDay: 1 },
+};
+
+export const challenges: Challenge[] = [NAVY_SEAL, ULTRA_WEEK, ADVENT];
 
 export function getChallenge(id: string | undefined): Challenge | undefined {
   return challenges.find((c) => c.id === id);

@@ -1,5 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AdventCalendar } from '../../../components/AdventCalendar';
 import { AttemptRow, EventTable, GradeBadge, gold } from '../../../components/challengeUi';
 import { Button, Card, H1, H2, Muted } from '../../../components/ui';
 import { Challenge, getChallenge, ProgramWorkout } from '../../../data/challenges';
@@ -19,6 +20,7 @@ export default function ChallengeScreen() {
   const c = getChallenge(id);
   const { ready, attempts, progress } = useChallengeStore();
   if (!c || !ready) return <Stack.Screen options={{ title: 'Utmaning' }} />;
+  if (c.advent) return <AdventCalendar challenge={c} />;
 
   const mine = attemptsFor(attempts, c.id);
   const latest = mine[0];
