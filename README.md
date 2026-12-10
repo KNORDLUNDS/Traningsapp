@@ -25,6 +25,14 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 - **Julkalendern:** 1 km den 1 december, 2 km den 2 december och så vidare till 24 km på julafton (300 km totalt). En lucka per dag, dagens GPS-rundor räknas in automatiskt (flera rundor samma dag läggs ihop), och luckor kan bockas av för hand vid löpband. Visar km klart, antal luckor och dagar i rad.
 - Nya utmaningar läggs till i `src/data/challenges.ts`.
 
+### Recovery (rehab)
+
+- **8 rehabprogram** för vanliga besvär: ländrygg, bröstrygg, nacke, axel, knä (löparknä), hälsena, fotled (stukning) och hälsporre.
+- Varje program har **faser** (t.ex. Lugna ner → Stabilitet → Tillbaka till träning) med övningar, dos, instruktioner och när du kan gå vidare.
+- **Varningstecken** ("Sök vård om") och en smärtregel för hur ont det får göra.
+- **Pass med checklista** och timer för övningar med hålltid. Skatta smärtan 0–10 före och efter, och följ kurvan över tid.
+- Programmen ersätter inte vården.
+
 All data sparas lokalt i telefonen.
 
 ## Köra appen i mobilen
@@ -59,3 +67,4 @@ Appen väljer själv: i en egen build körs GPS i bakgrunden (med en notis på A
 - `src/app/lopning/` – löpskärmar (översikt, upplägg, pågående runda, detaljer)
 - `src/lib/runTracker.ts` – GPS-motorn (filtrering, km-tider, intervallsteg, röst)
 - `src/data/runWorkouts.ts` – löppassen (lägg till egna här)
+- `src/data/recovery.ts` – rehabprogrammen i Recovery (lägg till egna här)
