@@ -1,7 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Crypto from 'expo-crypto';
 import { PROFILE_LIMITS, Profile, ProfileCard, ProfileSummary } from './profileTypes';
-import { rest, rpc, supabaseOnline } from './supabase';
+import { currentUser, rest, rpc, supabaseOnline } from './supabase';
 
 /**
  * Datalager för "Min träning".
@@ -12,33 +11,28 @@ import { rest, rpc, supabaseOnline } from './supabase';
  * - Privat: bara ditt namn och ett id finns på servern (för att du ska kunna följa andra).
  *   Servern visar inte privata profiler för någon, och sammanfattningen lämnar aldrig telefonen.
  *
- * Det finns ingen inloggning ännu. Telefonen får ett eget id och en hemlig nyckel
- * som krävs för att ändra profilen eller följa någon i ditt namn.
+ * Profilen hör till ditt konto (src/lib/auth.tsx). Profilens id är kontots id, och servern
+ * kontrollerar med inloggningen (auth.uid()) att bara du kan ändra den eller följa någon i ditt namn.
  */
 
 export const profileOnline = supabaseOnline;
 
-const KEY_ME = 'traningsapp/profile/v1';
-const KEY_IDENTITY = 'traningsapp/profile-identity/v1';
+// Profilen sparas per konto, så att flera konton i samma telefon inte blandas ihop.
+const KEY_ME_PREFIX = 'traningsapp/profile/v2/';
+// Från tiden innan inloggning: profilen hörde till telefonen.
+const KEY_ME_OLD = 'traningsapp/profile/v1';
+const KEY_IDENTITY_OLD = 'traningsapp/profile-identity/v1';
 
-type Identity = { id: string; token: string };
+type Identity = { id: string };
 
 function clean(s: string, max: number): string {
   return s.trim().slice(0, max);
 }
 
-async function identity(): Promise<Identity> {
-  const raw = await AsyncStorage.getItem(KEY_IDENTITY);
-  if (raw) {
-    try {
-      return JSON.parse(raw) as Identity;
-    } catch {}
-  }
-  const bytes = await Crypto.getRandomBytesAsync(32);
-  const token = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-  const id: Identity = { id: Crypto.randomUUID(), token };
-  await AsyncStorage.setItem(KEY_IDENTITY, JSON.stringify(id));
-  return id;
+function identity(): Identity {
+  const user = currentUser();
+  if (!user) throw new Error('Du måste vara inloggad');
+  return { id: user.id };
 }
 
 // ---------- Supabase ----------
@@ -82,11 +76,9 @@ async function cardsFor(rows: Row[]): Promise<ProfileCard[]> {
 }
 
 const remote = {
-  async push(me: Profile, id: Identity) {
+  async push(me: Profile) {
     // En privat profil skickar bara namnet. Resten stannar i telefonen.
     await rpc('save_profile', {
-      p_id: id.id,
-      p_token: id.token,
       p_name: me.name,
       p_bio: me.isPublic ? me.bio : '',
       p_goal: me.isPublic ? me.goal : '',
@@ -95,8 +87,8 @@ const remote = {
       p_summary: me.isPublic ? me.summary : null,
     });
   },
-  async remove(id: Identity) {
-    await rpc('delete_profile', { p_id: id.id, p_token: id.token });
+  async remove(_id: Identity) {
+    await rpc('delete_profile', {});
   },
   async get(profileId: string): Promise<Profile | null> {
     const rows = await rest<Row[]>(`profiles?select=${COLS}&id=eq.${encodeURIComponent(profileId)}`);
@@ -132,7 +124,7 @@ const remote = {
     return rows.length > 0;
   },
   async setFollow(id: Identity, other: string, follow: boolean) {
-    await rpc('set_follow', { p_follower: id.id, p_token: id.token, p_followee: other, p_follow: follow });
+    await rpc('set_follow', { p_followee: other, p_follow: follow });
   },
 };
 
@@ -211,7 +203,11 @@ const backend = profileOnline ? remote : local;
 // ---------- Publikt API ----------
 
 export async function loadMyProfile(): Promise<Profile | null> {
-  const raw = await AsyncStorage.getItem(KEY_ME);
+  const user = currentUser();
+  if (!user) return null;
+  const key = KEY_ME_PREFIX + user.id;
+  let raw = await AsyncStorage.getItem(key);
+  if (!raw) raw = await adoptOldProfile(user.id, key);
   if (!raw) return null;
   try {
     return JSON.parse(raw) as Profile;
@@ -220,9 +216,27 @@ export async function loadMyProfile(): Promise<Profile | null> {
   }
 }
 
+/**
+ * Fanns en profil i telefonen från innan inloggningen kom tar första kontot som loggar in över den.
+ * Den gamla serverprofilen (med telefonens id) kan inte flyttas och skapas på nytt med kontots id nästa gång den sparas.
+ */
+async function adoptOldProfile(userId: string, key: string): Promise<string | null> {
+  const old = await AsyncStorage.getItem(KEY_ME_OLD);
+  if (!old) return null;
+  try {
+    const p = JSON.parse(old) as Profile;
+    const raw = JSON.stringify({ ...p, id: userId });
+    await AsyncStorage.setItem(key, raw);
+    await AsyncStorage.multiRemove([KEY_ME_OLD, KEY_IDENTITY_OLD]);
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
 /** Sparar din profil i telefonen och, om servern är kopplad, på servern. */
 export async function saveMyProfile(input: Omit<Profile, 'id' | 'updatedAt'>): Promise<Profile> {
-  const id = await identity();
+  const id = identity();
   const me: Profile = {
     id: id.id,
     name: clean(input.name, PROFILE_LIMITS.name),
@@ -233,16 +247,16 @@ export async function saveMyProfile(input: Omit<Profile, 'id' | 'updatedAt'>): P
     summary: input.summary,
     updatedAt: new Date().toISOString(),
   };
-  await AsyncStorage.setItem(KEY_ME, JSON.stringify(me));
-  await backend.push(me, id);
+  await AsyncStorage.setItem(KEY_ME_PREFIX + id.id, JSON.stringify(me));
+  await backend.push(me);
   return me;
 }
 
 /** Tar bort profilen från servern och telefonen. Dina pass finns kvar. */
 export async function deleteMyProfile(): Promise<void> {
-  const id = await identity();
+  const id = identity();
   await backend.remove(id);
-  await AsyncStorage.removeItem(KEY_ME);
+  await AsyncStorage.removeItem(KEY_ME_PREFIX + id.id);
 }
 
 export const getProfile = (id: string) => backend.get(id);
@@ -259,7 +273,7 @@ export async function isFollowing(other: string): Promise<boolean> {
 export async function setFollow(other: string, follow: boolean): Promise<void> {
   const me = await loadMyProfile();
   if (!me) throw new Error('Skapa din profil först');
-  await backend.setFollow(await identity(), other, follow);
+  await backend.setFollow(identity(), other, follow);
 }
 
 // ---------- Exempelprofiler i testläget ----------
