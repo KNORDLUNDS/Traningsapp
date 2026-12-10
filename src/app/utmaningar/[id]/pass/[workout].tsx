@@ -21,10 +21,10 @@ export default function ChallengeWorkout() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ title: `Vecka ${week.week}` }} />
+      <Stack.Screen options={{ title: `${c.periodLabel} ${week.week}` }} />
       <View>
         <Muted>
-          Vecka {week.week} · {week.focus}
+          {c.periodLabel} {week.week} · {week.focus}
         </Muted>
         <H1>{workout.name}</H1>
       </View>

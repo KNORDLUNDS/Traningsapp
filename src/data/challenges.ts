@@ -51,6 +51,12 @@ export type Challenge = {
   otherRequirements: string[];
   sources: { title: string; url: string }[];
   program: ProgramWeek[];
+  /** Vad en programperiod heter, t.ex. "Vecka" eller "Dag". */
+  periodLabel: string;
+  /** Kort beskrivning av programmet, visas innan man startar. */
+  programIntro: string;
+  /** Säkerhetsvarning som visas överst, för extrema utmaningar. */
+  warning?: string[];
 };
 
 // ---------- Be a Navy SEAL ----------
@@ -260,9 +266,176 @@ export const NAVY_SEAL: Challenge = {
     },
   ],
   program: sealProgram(),
+  periodLabel: 'Vecka',
+  programIntro:
+    '3–4 pass i veckan med styrka, löpning och simning. Test vecka 1, 4 och 8. Alla mål räknas från ditt senaste testresultat, så programmet blir tuffare när du blir starkare.',
 };
 
-export const challenges: Challenge[] = [NAVY_SEAL];
+// ---------- Ultraveckan ----------
+
+const ULTRA_EVENTS: TestEvent[] = [
+  {
+    id: 'pullups',
+    name: 'Pull-ups',
+    how: 'Så många som möjligt i ett set. Överhandsgrepp, raka armar i botten, hakan över stången.',
+    kind: 'reps',
+    min: 10,
+    elite: 20,
+    restAfter: 10 * 60,
+  },
+  {
+    id: 'run',
+    name: 'Löpning 4 miles',
+    how: '6,4 km så snabbt du kan, på plan mark.',
+    kind: 'time',
+    distance: 6437,
+    min: 40 * 60,
+    elite: 28 * 60,
+  },
+];
+
+/** Dagliga vanor, som ett eget pass att bocka av varje dag. */
+function habits(day: number): ProgramWorkout {
+  return {
+    id: `d${day}-vanor`,
+    name: 'Dagens vanor',
+    kind: 'workout',
+    items: [
+      { kind: 'text', title: 'Tidig start', detail: 'Upp före klockan 05 och börja dagen innan du hinner tveka.' },
+      {
+        kind: 'text',
+        title: 'Accountability Mirror',
+        detail: 'Skriv ner ett mål för dagen och en ursäkt du lägger bort. Läs det högt framför spegeln.',
+      },
+    ],
+  };
+}
+
+function ultraProgram(): ProgramWeek[] {
+  const days: { focus: string; workouts: ProgramWorkout[] }[] = [
+    {
+      focus: 'Starttest och volym',
+      workouts: [
+        { id: 'd1-test', name: 'Starttest', kind: 'test', items: [] },
+        {
+          id: 'd1-pass',
+          name: '10 km och 100 pull-ups',
+          kind: 'workout',
+          items: [
+            { kind: 'pace', event: 'run', title: 'Löpning 10 km', detail: 'Lugnt och jämnt. Gärna senare samma dag som testet.', factor: 1.25 },
+            { kind: 'text', title: '100 pull-ups', detail: 'I så många set som behövs. Räkna ner tills du är klar.' },
+          ],
+        },
+      ],
+    },
+    {
+      focus: '4×4-dagen',
+      workouts: [
+        {
+          id: 'd2-pass',
+          name: '4 × 6,4 km, var fjärde timme',
+          kind: 'workout',
+          items: [
+            { kind: 'pace', event: 'run', title: 'Runda 1 (t.ex. kl 06)', detail: '6,4 km.', factor: 1.15 },
+            { kind: 'pace', event: 'run', title: 'Runda 2 (kl 10)', detail: '6,4 km.', factor: 1.15 },
+            { kind: 'pace', event: 'run', title: 'Runda 3 (kl 14)', detail: '6,4 km.', factor: 1.15 },
+            { kind: 'pace', event: 'run', title: 'Runda 4 (kl 18)', detail: '6,4 km. Ät och drick mellan rundorna.', factor: 1.15 },
+          ],
+        },
+      ],
+    },
+    {
+      focus: 'Styrka',
+      workouts: [
+        {
+          id: 'd3-pass',
+          name: '100 pull-ups, 200 armhävningar, 200 situps',
+          kind: 'workout',
+          items: [
+            { kind: 'text', title: '100 pull-ups', detail: 'I så många set som behövs. Hälften av ditt max per set är en bra start.' },
+            { kind: 'text', title: '200 armhävningar', detail: 'Dela upp som du vill.' },
+            { kind: 'text', title: '200 situps', detail: 'Dela upp som du vill.' },
+          ],
+        },
+      ],
+    },
+    {
+      focus: 'Uthållighet',
+      workouts: [
+        {
+          id: 'd4-pass',
+          name: '10 km lugnt och 45 min cykel',
+          kind: 'workout',
+          items: [
+            { kind: 'pace', event: 'run', title: 'Löpning 10 km', detail: 'Lugnt, du ska kunna prata.', factor: 1.3 },
+            { kind: 'text', title: 'Cykel 45 min', detail: 'Lugnt till medel. Inomhuscykel går bra.' },
+          ],
+        },
+      ],
+    },
+    {
+      focus: 'Backar och max',
+      workouts: [
+        {
+          id: 'd5-pass',
+          name: 'Backintervaller och max pull-ups',
+          kind: 'workout',
+          items: [
+            { kind: 'text', title: 'Uppvärmning', detail: '15 min lugn jogg.' },
+            { kind: 'text', title: 'Backintervaller 10 × 1 min', detail: 'Hårt uppför, jogga ner som vila.' },
+            { kind: 'reps', event: 'pullups', sets: 3, pct: 0.9, note: 'Gå till max i varje set, 3 min vila.' },
+          ],
+        },
+      ],
+    },
+    {
+      focus: 'Långpass',
+      workouts: [
+        {
+          id: 'd6-pass',
+          name: 'Halvmaraton 21 km',
+          kind: 'workout',
+          items: [
+            { kind: 'pace', event: 'run', title: 'Löpning 21 km', detail: 'Jämnt tempo. Ta med vatten och energi.', factor: 1.3 },
+          ],
+        },
+      ],
+    },
+    {
+      focus: 'Slutprov',
+      workouts: [{ id: 'd7-test', name: 'Slutprov', kind: 'test', items: [] }],
+    },
+  ];
+  return days.map((d, i) => ({ week: i + 1, focus: d.focus, workouts: [...d.workouts, habits(i + 1)] }));
+}
+
+export const ULTRA_WEEK: Challenge = {
+  id: 'ultraveckan',
+  name: 'Ultraveckan',
+  tagline: '7 extrema dagar inspirerade av ultralöpare och elitsoldater',
+  intro:
+    'En vecka med löpning varje dag, hundratals pull-ups och en 4×4-dag där du springer 6,4 km var fjärde timme. Inspirerad av ultralöpare som springer 1–5 mil om dagen och av utmaningen 4x4x48. Testet dag 1 och 7 visar om du blivit bättre, och alla tempon räknas från ditt senaste test.',
+  testName: 'Ultra',
+  events: ULTRA_EVENTS,
+  otherRequirements: [],
+  sources: [
+    { title: 'All Hands (US Navy): The Toughest Man Alive', url: 'https://allhands.navy.mil/Stories/Display-Story/Article/1840612' },
+    { title: 'InsideHook: 4x4x48-utmaningen', url: 'https://www.insidehook.com/wellness/david-goggins-running-challenge' },
+  ],
+  program: ultraProgram(),
+  periodLabel: 'Dag',
+  programIntro:
+    '7 dagar i rad med 1–2 pass och dagliga vanor. Ingen vilodag. Sammanlagt runt 80 km löpning och ungefär 300 pull-ups.',
+  warning: [
+    'Det här är extremt och passar inte nybörjare. Du bör redan kunna springa 10 km och göra minst 10 pull-ups.',
+    'Avbryt direkt vid smärta i bröstet, yrsel, andnöd utöver det vanliga eller smärta i leder och senor.',
+    'Drick och ät ordentligt, särskilt mellan rundorna på 4×4-dagen.',
+    'Prata med en läkare först om du har hjärtproblem, högt blodtryck, skador eller andra besvär.',
+    'Det är okej att skala ner. Att ta sig igenom veckan är viktigare än att klara exakt allt.',
+  ],
+};
+
+export const challenges: Challenge[] = [NAVY_SEAL, ULTRA_WEEK];
 
 export function getChallenge(id: string | undefined): Challenge | undefined {
   return challenges.find((c) => c.id === id);
