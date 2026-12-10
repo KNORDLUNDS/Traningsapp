@@ -373,8 +373,8 @@ async function startLocationSource(): Promise<'background' | 'foreground'> {
           showsBackgroundLocationIndicator: true,
           foregroundService: {
             notificationTitle: 'Löptur pågår',
-            notificationBody: 'Träningsapp mäter din runda med GPS.',
-            notificationColor: '#ff7a45',
+            notificationBody: 'Nordlund Athletics mäter din runda med GPS.',
+            notificationColor: '#ff4d2e',
             killServiceOnDestroy: true,
           },
         });

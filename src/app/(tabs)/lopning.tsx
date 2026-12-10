@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RunButton, RunRow } from '../../components/runUi';
@@ -9,7 +9,7 @@ import { personalRecords, runsThisWeek, updateRunSettings, useRunStore, weeklyKm
 import { discardDraft, loadDraft, saveDraftAsRun, useTracker } from '../../lib/runTracker';
 import { run as runColors, zoneColors } from '../../lib/runTheme';
 import { Run } from '../../lib/runTypes';
-import { colors, formatDate } from '../../lib/theme';
+import { colors, fonts, formatDate } from '../../lib/theme';
 
 export default function Lopning() {
   const { runs, settings } = useRunStore();
@@ -29,7 +29,6 @@ export default function Lopning() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Stack.Screen options={{ title: 'Löpning' }} />
 
       {draft && (
         <Card style={{ borderColor: runColors.accent }}>
@@ -216,7 +215,7 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, paddingBottom: 40 },
   row: { flexDirection: 'row', gap: 12 },
   weekStat: { flex: 1, alignItems: 'center' },
-  weekValue: { color: colors.text, fontSize: 24, fontWeight: '700' },
+  weekValue: { color: colors.text, fontSize: 36, lineHeight: 40, fontFamily: fonts.display },
   bars: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
   barCol: { flex: 1, alignItems: 'center' },
   bar: { width: '100%', borderRadius: 4 },
@@ -224,21 +223,19 @@ const styles = StyleSheet.create({
   barLabel: { color: colors.muted, fontSize: 10, marginTop: 4 },
   workout: {
     backgroundColor: colors.card,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 14,
     paddingLeft: 0,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
     overflow: 'hidden',
   },
   zoneStripe: { width: 5, alignSelf: 'stretch', borderRadius: 3, marginLeft: 8 },
   workoutName: { color: colors.text, fontSize: 16, fontWeight: '600' },
   chevron: { color: colors.muted, fontSize: 26 },
   paceRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  paceValue: { color: colors.text, fontSize: 34, fontWeight: '800' },
+  paceValue: { color: colors.text, fontSize: 40, lineHeight: 44, fontFamily: fonts.display },
   paceBtn: { backgroundColor: colors.cardAlt, borderRadius: 10, paddingVertical: 12, paddingHorizontal: 14 },
   paceBtnText: { color: colors.text, fontWeight: '700' },
   zones: { gap: 6 },

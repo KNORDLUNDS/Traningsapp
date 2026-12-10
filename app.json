@@ -1,40 +1,65 @@
 {
   "expo": {
-    "name": "Träningsapp",
+    "name": "Nordlund Athletics",
     "slug": "traningsapp",
+    "description": "Styrka, löpning med GPS, utmaningar, kost och rehab i en app.",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
+    "scheme": "traningsapp",
     "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "se.nordlundathletics.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "CFBundleDisplayName": "Nordlund"
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0e0f12",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "se.nordlundathletics.app",
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "traningsapp",
     "plugins": [
       "expo-router",
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Träningsapp använder din plats för att mäta distans, tempo och rita kartan över dina löprundor.",
-          "locationAlwaysPermission": "Träningsapp använder din plats för att mäta löprundan även när skärmen är låst.",
-          "locationAlwaysAndWhenInUsePermission": "Träningsapp använder din plats för att mäta löprundan även när skärmen är låst.",
+          "locationWhenInUsePermission": "Nordlund Athletics använder din plats för att mäta distans, tempo och rita kartan över dina löprundor.",
+          "locationAlwaysPermission": "Nordlund Athletics använder din plats för att mäta löprundan även när skärmen är låst.",
+          "locationAlwaysAndWhenInUsePermission": "Nordlund Athletics använder din plats för att mäta löprundan även när skärmen är låst.",
           "isIosBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true
         }
       ],
-      "react-native-maps"
+      "react-native-maps",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#0e0f12"
+        }
+      ]
     ]
   }
 }

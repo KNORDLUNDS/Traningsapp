@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Card, H2, Muted } from '../components/ui';
-import { exerciseName } from '../data/exercises';
-import { estimated1RM, useStore } from '../lib/store';
-import { colors, formatDate } from '../lib/theme';
+import { Card, H2, Muted } from '../../components/ui';
+import { exerciseName } from '../../data/exercises';
+import { estimated1RM, useStore } from '../../lib/store';
+import { colors, formatDate } from '../../lib/theme';
 
 type Point = { date: string; topWeight: number; e1rm: number; label: string };
 

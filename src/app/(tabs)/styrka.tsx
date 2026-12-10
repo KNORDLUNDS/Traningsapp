@@ -1,13 +1,12 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { RunHomeCard } from '../components/runUi';
-import { Button, Card, H1, H2, Muted } from '../components/ui';
-import { exerciseName } from '../data/exercises';
-import { getSplit } from '../data/splits';
-import { nextDayIndex, useStore } from '../lib/store';
-import { colors, formatDate } from '../lib/theme';
+import { Button, Card, H1, H2, Muted } from '../../components/ui';
+import { exerciseName } from '../../data/exercises';
+import { getSplit } from '../../data/splits';
+import { nextDayIndex, useStore } from '../../lib/store';
+import { colors, fonts, formatDate } from '../../lib/theme';
 
-export default function Home() {
+export default function Styrka() {
   const { ready, sessions, activeSplitId } = useStore();
 
   if (!ready) {
@@ -34,8 +33,6 @@ export default function Home() {
       ) : (
         <NextWorkout splitId={split.id} />
       )}
-
-      <RunHomeCard />
 
       <View style={styles.row}>
         <Card style={styles.stat}>
@@ -122,7 +119,7 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12 },
   row: { flexDirection: 'row', gap: 12 },
   stat: { flex: 1, alignItems: 'center' },
-  statValue: { color: colors.text, fontSize: 28, fontWeight: '700' },
+  statValue: { color: colors.text, fontSize: 40, lineHeight: 44, fontFamily: fonts.display },
   exLine: { color: colors.text, fontSize: 15, paddingVertical: 3 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
