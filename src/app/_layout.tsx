@@ -22,6 +22,10 @@ export default function RootLayout() {
         <Stack.Screen name="historik" options={{ title: 'Historik' }} />
         <Stack.Screen name="pass-detalj/[id]" options={{ title: 'Pass' }} />
         <Stack.Screen name="framsteg" options={{ title: 'Framsteg' }} />
+        <Stack.Screen name="forum/index" options={{ title: 'Forum' }} />
+        <Stack.Screen name="forum/[forumId]" options={{ title: 'Forum' }} />
+        <Stack.Screen name="forum/trad/[id]" options={{ title: 'Tråd' }} />
+        <Stack.Screen name="forum/ny" options={{ title: 'Nytt inlägg' }} />
       </Stack>
     </StoreProvider>
   );

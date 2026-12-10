@@ -2,7 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RouteMap } from '../../../components/RouteMap';
-import { Stat } from '../../../components/runUi';
+import { RunButton, Stat } from '../../../components/runUi';
 import { Card, H1, H2, Muted } from '../../../components/ui';
 import { formatClock, formatKm, formatPace, paceOf, zoneNames } from '../../../lib/geo';
 import { deleteRun, useRunStore } from '../../../lib/runStore';
@@ -129,6 +129,12 @@ export default function Runda() {
           })}
         </Card>
       )}
+
+      <RunButton
+        title="Dela i forumet"
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/forum/ny', params: { lopning: r.id } })}
+      />
 
       <Pressable
         onPress={async () => {
