@@ -54,6 +54,11 @@ export default function PassDetalj() {
           ))}
         </Card>
       ))}
+      <Button
+        title="Dela i forumet"
+        variant="secondary"
+        onPress={() => router.push({ pathname: '/forum/ny', params: { styrka: session.id } })}
+      />
       {nytt === '1' ? (
         <Button title="Till startsidan" onPress={() => router.dismissTo('/')} />
       ) : (

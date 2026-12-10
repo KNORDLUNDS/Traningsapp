@@ -17,7 +17,15 @@ Mobilapp (React Native + Expo) för styrketräning och löpning. Appen innehåll
 - **Rekord:** snabbaste km, 5 km, 10 km och längsta runda.
 - Pausa/fortsätt, och om appen stängs mitt i ett pass kan du spara det i efterhand.
 
-All data sparas lokalt i telefonen.
+### Forum
+
+- **Ett forum per träningstyp:** Allmänt, Löpning, Styrketräning, Utmaningar, Kost och återhämtning.
+- **Rehabforum per kroppsdel:** Ländrygg, Knä, Axel, Nacke och övre rygg, Höft och ljumske, Fot, vad och hälsena.
+- **Trådar och svar:** starta en tråd med rubrik och text, och svara i andras trådar.
+- **Dela träningspass:** knappen *Dela i forumet* finns på varje styrkepass och löprunda. Passet visas som ett kort med tid, volym eller tempo och övningar/kilometertider. Du kan också bifoga ett pass när du skriver.
+- Nya forum läggs till i `src/data/forums.ts`.
+
+Träningsdata sparas lokalt i telefonen. Forumet delas mellan användare när det är kopplat till Supabase (se nedan), annars sparas det också bara i telefonen.
 
 ## Köra appen i mobilen
 
@@ -43,6 +51,22 @@ Appen väljer själv: i en egen build körs GPS i bakgrunden (med en notis på A
 
 > För Android-builds utanför Expo Go behöver Google Maps en API-nyckel. Lägg in den i `app.json` under pluginet `react-native-maps` som `{ "androidGoogleMapsApiKey": "DIN_NYCKEL" }`.
 
+## Koppla forumet till Supabase (gratis)
+
+För att alla som har appen ska se samma forum behövs en databas. [Supabase](https://supabase.com) har en gratisnivå som räcker gott.
+
+1. Skapa ett konto och ett nytt projekt på supabase.com.
+2. Öppna **SQL Editor**, klistra in innehållet i `supabase/forum.sql` och tryck **Run**.
+3. Gå till **Project Settings → API Keys** och kopiera *Project URL* och *Publishable key*.
+4. Skapa filen `.env` i projektmappen (utgå från `.env.example`):
+   ```
+   EXPO_PUBLIC_SUPABASE_URL=https://ditt-projekt.supabase.co
+   EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_...
+   ```
+5. Starta om `npx expo start`. Den gula rutan om testläge försvinner när forumet är kopplat.
+
+Alla kan läsa och skriva, men ingen kan ändra eller ta bort andras inlägg via appen. Moderering (ta bort inlägg) görs i Supabase under **Table Editor → forum_posts**. Inloggning och rapportering av inlägg är nästa steg om appen ska ut till fler.
+
 ## Struktur
 
 - `src/app/` – skärmar (Expo Router)
@@ -51,3 +75,7 @@ Appen väljer själv: i en egen build körs GPS i bakgrunden (med en notis på A
 - `src/app/lopning/` – löpskärmar (översikt, upplägg, pågående runda, detaljer)
 - `src/lib/runTracker.ts` – GPS-motorn (filtrering, km-tider, intervallsteg, röst)
 - `src/data/runWorkouts.ts` – löppassen (lägg till egna här)
+- `src/app/forum/` – forumskärmar (översikt, trådar, tråd, nytt inlägg)
+- `src/data/forums.ts` – vilka forum som finns
+- `src/lib/forumApi.ts` – forumets lagring (Supabase eller lokalt)
+- `supabase/forum.sql` – databastabellen för forumet
